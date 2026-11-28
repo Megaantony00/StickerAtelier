@@ -1,7 +1,7 @@
 # StickerAtelier — Piano tecnico MVP
 
 Data: 2026-11-28
-Stato: bozza approvata; Fase 0 pronta a partire.
+Stato: Fase 0 completata (2026-11-29); prossimo passo Fase 1 `pack_core`.
 
 ## 0. Decisioni bloccate
 
@@ -256,7 +256,7 @@ Totale indicativo: 9-12 settimane part-time, 5-7 full-time.
   Android SDK in `%LOCALAPPDATA%\Android\Sdk` con
   platform-tools, build-tools, platforms, cmdline-tools e licenze.
 - Flutter: non presente nel PATH; va installato in `.tools/` (gitignored) o
-  aggiunto al PATH. Versione stabile pinnata (3.50.1).
+  aggiunto al PATH. Versione stabile pinnata (3.38.10, Dart 3.10.9).
 - Tablet: dispositivo di supporto per UI, build APK, import da file/SAF e test
   del nostro provider con un client finto. Non ha WhatsApp.
 - Telefono: serve solo per gli spike di integrazione con WhatsApp; non va

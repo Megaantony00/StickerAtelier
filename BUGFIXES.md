@@ -68,17 +68,17 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-007 — `lib/src/api_keys.dart` mancante blocca analyze/build
 
-- Stato: **corretto, build da verificare**
+- Stato: **verificato**
 - Sintomo: `Target of URI doesn't exist: package:stickers/src/api_keys.dart`.
 - Causa: il file è gitignored e non esiste nel fork.
 - Correzione: rimosso l'import e usato
   `const String fontsKey = String.fromEnvironment('GOOGLE_FONTS_API_KEY');`.
 - File: `lib/src/fonts_api/google_fonts.dart`.
-- Regressione: `flutter analyze` e build debug senza il file.
+- Regressione: `flutter analyze` e build debug/release senza il file.
 
 ### BUG-008 — Gli example vendorizzati rompono `flutter analyze`
 
-- Stato: **corretto, analyze verificato**
+- Stato: **verificato**
 - Sintomo: centinaia di errori in `third_party/**/example`.
 - Causa: gli example delle dipendenze sono dentro il progetto e vengono
   analizzati.
@@ -90,13 +90,79 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-009 — SDK constraint e path dependency incompatibili
 
-- Stato: **corretto, build da verificare**
+- Stato: **verificato**
 - Sintomo: le dipendenze forkate dichiaravano `sdk <3.0.0` e puntavano a git
   URL mobili.
 - Correzione: vendorizzate in `third_party/`, SDK aggiornato a `<4.0.0`, path
   dependency locali per `image_editor`/`image_editor_common`.
 - File: `pubspec.yaml`, `third_party/**/pubspec.yaml`.
-- Regressione: `flutter pub get` e build debug.
+- Regressione: `flutter pub get`, build debug e release.
+
+### BUG-010 — Flutter 3.50 richiede Gradle 9.3.1/AGP 9, l'app usa Gradle 8.13/AGP 8.13
+
+- Stato: **verificato**
+- Sintomo: `flutter build apk` fallisce con "Gradle version 8.13.0 is lower
+  than Flutter's minimum supported version of 9.3.1"; con
+  `--android-skip-build-dependency-validation` fallisce su
+  `ApplicationExtension.getDefaultConfig()`.
+- Causa: mismatch tra Flutter 3.50.1 e la toolchain Android upstream
+  (Gradle 8.13, AGP 8.13, Kotlin 2.1.20).
+- Correzione: pin Flutter 3.38.10 (Dart 3.10.9), Gradle 8.14, compatibile con
+  la toolchain upstream; CI aggiornata.
+- File: `README.md`, `.github/workflows/ci.yml`, `docs/PIANO.md`,
+  `android/gradle/wrapper/gradle-wrapper.properties`.
+- Regressione: `flutter build apk --debug` e `--release` verdi.
+
+### BUG-011 — Build debug fallisce senza `key.properties`
+
+- Stato: **verificato**
+- Sintomo: `new File(null)` nella configurazione `signingConfigs.release`; la
+  build debug valuta comunque il blocco release.
+- Causa: `android/app/build.gradle` crea sempre la signing config release,
+  anche senza `android/key.properties`.
+- Correzione: signing config release creata solo se `key.properties` esiste;
+  altrimenti la build release usa la chiave debug.
+- File: `android/app/build.gradle`.
+- Regressione: `flutter build apk --debug` e `--release` senza
+  `key.properties`.
+
+### BUG-012 — Permessi di rete reintrodotti dai plugin
+
+- Stato: **verificato su release; debug include INTERNET per il tooling Flutter**
+- Sintomo: l'APK merged contiene `INTERNET` e `ACCESS_NETWORK_STATE` anche dopo
+  la rimozione dal manifest dell'app.
+- Causa: i manifest dei plugin e il manifest `src/debug` di Flutter aggiungono
+  i permessi durante il merge.
+- Correzione: `tools:node="remove"` nel manifest dell'app per entrambi i
+  permessi. La build release non li contiene; la debug li mantiene per hot
+  reload/VM service.
+- File: `android/app/src/main/AndroidManifest.xml`.
+- Regressione: `aapt2 dump badging` della release non mostra permessi di rete.
+
+### BUG-013 — `minSdk` effettivo 24 invece di 26
+
+- Stato: **verificato**
+- Sintomo: l'APK dichiara `minSdk=24` nonostante
+  `flutter.minSdkVersion=26`.
+- Causa: il valore `flutter.minSdkVersion` viene sovrascritto dalla toolchain
+  Flutter 3.38.
+- Correzione: `minSdkVersion 26` esplicito in `android/app/build.gradle`.
+- File: `android/app/build.gradle`.
+- Regressione: l'APK dichiara `minSdk=26` (verificato debug e release).
+
+### Verifica build — 2026-11-29
+
+- Toolchain: Flutter 3.38.10, Dart 3.10.9, Gradle 8.14, AGP 8.13.0,
+  Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
+- `flutter build apk --debug`: **ok**, `app-debug.apk` 160.7 MB.
+- `flutter build apk --release`: **ok**, `app-release.apk` 56.7 MB.
+- Release: `minSdk=26`, `targetSdk=36`, **nessun permesso INTERNET o
+  ACCESS_NETWORK_STATE**, provider
+  `dev.stickeratelier.app.stickercontentprovider`.
+- Installata e avviata sul tablet Android 16 senza crash; UI "My sticker
+  packs" visibile.
+- La release è firmata con la chiave debug perché `key.properties` non è
+  ancora configurato: serve una chiave release prima della distribuzione.
 
 ## Limitazioni note (non bug)
 

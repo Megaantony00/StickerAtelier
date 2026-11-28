@@ -11,9 +11,10 @@ Studio offline per sticker pack WhatsApp su Android. Fork GPLv3 di
 
 ## Stato
 
-Fase 0 in corso: fork, rebrand, dipendenze vendorizzate, CI e prima build
-debug. Il piano completo è in [`docs/PIANO.md`](docs/PIANO.md); i bug noti e le
-regressioni sono in [`BUGFIXES.md`](BUGFIXES.md).
+Fase 0 completata: fork, rebrand, dipendenze vendorizzate, CI, build debug e
+release verdi, installazione e avvio sul tablet. Prossimo passo: `pack_core` e
+import/export. Il piano completo è in [`docs/PIANO.md`](docs/PIANO.md); i bug
+noti e le regressioni sono in [`BUGFIXES.md`](BUGFIXES.md).
 
 ## Struttura
 
@@ -30,7 +31,7 @@ _input/              materiale di test locale, gitignored
 
 Prerequisiti:
 
-- Flutter 3.50.1 (stable)
+- Flutter 3.38.10 (stable)
 - JDK 21
 - Android SDK 36
 - NDK `29.0.14206865`
@@ -42,14 +43,21 @@ Comandi:
 flutter pub get
 flutter analyze --no-fatal-infos
 flutter build apk --debug
+flutter build apk --release
 ```
 
 Su Windows, con il SDK portabile del progetto:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-.\.tools\flutter\bin\flutter.bat pub get
-.\.tools\flutter\bin\flutter.bat build apk --debug
+.\.tools\flutter-3.38\flutter\bin\flutter.bat pub get
+.\.tools\flutter-3.38\flutter\bin\flutter.bat build apk --debug
+```
+
+Oppure:
+
+```powershell
+.\scripts\build.ps1
 ```
 
 L'APK debug viene installato sul dispositivo di test con ADB. Il pacchetto è
@@ -58,8 +66,10 @@ L'APK debug viene installato sul dispositivo di test con ADB. Il pacchetto è
 
 ## Privacy
 
-L'app è offline: non include il permesso `INTERNET` e non invia dati. La ricerca
-dei Google Fonts è opzionale e richiede una chiave passata in build con
+La build **release** non include `INTERNET` né `ACCESS_NETWORK_STATE` e non
+invia dati. La build **debug** include `INTERNET` perché serve al tooling
+Flutter (hot reload/VM service). La ricerca dei Google Fonts è opzionale e
+richiede una chiave passata in build con
 `--dart-define=GOOGLE_FONTS_API_KEY=...`; i font bundled funzionano comunque.
 Nessun dato personale va committato: `_input/` è gitignored.
 
