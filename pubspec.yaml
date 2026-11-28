@@ -1,10 +1,10 @@
 name: stickers
-description: "A minimal WhatsApp sticker maker"
+description: "StickerAtelier — offline sticker pack studio for WhatsApp"
 
 # Prevent accidental publishing to pub.dev.
 publish_to: 'none'
 
-version: 1.3.0+16
+version: 0.1.0+1
 
 environment:
   sdk: '>=3.3.1 <4.0.0'
@@ -28,28 +28,17 @@ dependencies:
   flutter_launcher_icons: ^0.14.3
   url_launcher: ^6.3.1
 
-  # Custom packages that have been modified
+  # Custom packages vendorizzati in third_party/
   matrix_gesture_detector:
-    git:
-      url: https://github.com/lolocomotive/matrix_gesture_detector
-      ref: 62749b7e18f6a61834ca7f5bb45f9c7ace12bdd2
+    path: third_party/matrix_gesture_detector
   extended_image:
-    git:
-      url: https://github.com/lolocomotive/extended_image
-      ref: 9a0a7a577c29519d3535b14db95922bb0d53b78c
+    path: third_party/extended_image
   image_editor:
-    git:
-      url: https://github.com/lolocomotive/flutter_image_editor
-      ref: e848b10f7be0e78dc89b0907b92859b66a12144e
-      path: image_editor
+    path: third_party/flutter_image_editor/image_editor
   whatsapp_stickers_plus:
-    git:
-      url: https://github.com/lolocomotive/whatsapp_stickers_plus
-      ref: c435f986166c5734b1d64561307cad619814f531
+    path: third_party/whatsapp_stickers_plus
   flutter_archive:
-    git:
-      url: https://github.com/lolocomotive/flutter_archive
-      ref: 555a589a0b4def2641f02e5352f4b842ccf9164d
+    path: third_party/flutter_archive
   video_player: ^2.10.0
   restart_app: ^1.3.2
 

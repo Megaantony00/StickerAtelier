@@ -34,7 +34,6 @@ class VideoCropPage extends StatefulWidget {
 
 class _VideoCropPageState extends State<VideoCropPage> with TickerProviderStateMixin {
   late final AnimationController _maskColorController;
-  final ImageEditorController _editorController = ImageEditorController();
   late final VideoPlayerController _controller;
   double _btnOpacity = 1;
   bool _ready = false;

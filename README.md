@@ -1,139 +1,73 @@
-# Stickers
+# StickerAtelier
 
-Simple android sticker maker for WhatsApp without ads.
+Studio offline per sticker pack WhatsApp su Android. Fork GPLv3 di
+[lolocomotive/stickers](https://github.com/lolocomotive/stickers), in sviluppo.
 
-[![](https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg)](https://play.google.com/store/apps/details?id=de.loicezt.stickers)
+- Android 8+ (`minSdk 26`), target SDK 36
+- Flutter per la UI, Kotlin/NDK per la pipeline media
+- Distribuzione solo GitHub
+- Nessuna pubblicità, nessun account, nessuna telemetria
+- Editor statico, import/export, animati in pass-through
 
-Or download from the latest [GitHub Release](https://github.com/lolocomotive/stickers/releases)
+## Stato
 
-## Features
+Fase 0 in corso: fork, rebrand, dipendenze vendorizzate, CI e prima build
+debug. Il piano completo è in [`docs/PIANO.md`](docs/PIANO.md); i bug noti e le
+regressioni sono in [`BUGFIXES.md`](BUGFIXES.md).
 
-- Quick mode: sharing an image to the app automatically adds it to whatsapp
-- Editor
-    - Crop your sticker to your heart's content
-    - Add texts with different sizes, fonts and colors
-    - Draw with different colors and brush sizes, with undo/redo support
-    - Every element has its own layer unde the hood, so you can draw above and below texts
-- Import/Export
-    - Export to `.zip` to share or backup your packs
-    - Import from various formats (own `.zip` format, `.wastickers`, `.stickify`, shouldn't be too
-      hard to add more because most of them are just a ZIP file with pictures and a simple manifest)
-- Create, edit and delete multiple packs and their metadata (author, title, tray icon and more)
-
-## Screenshots
-
-| Home                              | Pack view                         | Editor                                |
-|-----------------------------------|-----------------------------------|---------------------------------------|
-| ![home.png](screenshots/home.png) | ![pack.png](screenshots/pack.png) | ![editor.png](screenshots/editor.png) |
-
-## Building
-
-`flutter run` should work just fine, however if you want to build the release version of the app,
-you'll need to either:
-
-<details>
-<summary>Use your own signing key</summary>
-
-In `android/` create `key.properties` with
-
-```properties
-storeFile=path/to/keystore.jks
-keyAlias=your key alias
-storePassword=your store password
-keyPassword=your key password
-```
-
-More details: https://docs.flutter.dev/deployment/android#sign-the-app
-
-</details>
-
-or
-
-<details>
-<summary>Use the debug signing config</summary>
-
-In `android/app/build.gradle` around line 29
+## Struttura
 
 ```
-buildTypes {
-  release {
-    signingConfig signingConfigs.release
-  }
-}
+lib/                 app Flutter
+android/             integrazione Android e provider WhatsApp
+packages/pack_core/  core portabile (in arrivo)
+third_party/         dipendenze forkate e vendorizzate
+docs/                piano e documentazione
+_input/              materiale di test locale, gitignored
 ```
 
-replace `signingConfigs.release` with `signingConfigs.debug` and remove
+## Build locale
 
-```
-def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystorePropertiesFile.withReader('UTF-8') { reader ->
-        keystoreProperties.load(reader)
-    }
-}
-```
+Prerequisiti:
 
-and
+- Flutter 3.50.1 (stable)
+- JDK 21
+- Android SDK 36
+- NDK `29.0.14206865`
+- CMake `3.22.1`
 
-```
-signingConfigs {
-    create("release") {
-        keyAlias = keystoreProperties["keyAlias"]
-        keyPassword = keystoreProperties["keyPassword"]
-        storeFile = new File(keystoreProperties["storeFile"])
-        storePassword = keystoreProperties["storePassword"]
-    }
-}
+Comandi:
+
+```bash
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter build apk --debug
 ```
 
-And it *should* work, only use for testing.
-</details>
+Su Windows, con il SDK portabile del progetto:
 
-And the you just need to
-
-```
-flutter build apk
-```
-
-## Contributing
-
-Any contributions (Pull requests, feature requests and bug reports) are very welcome!
-Be aware that I set my line width to 120 instead of 80, so be careful before reformatting entire
-files. If you're using vscode put the following in `.vscode/settings.json` .
-
-```json
-{
-  "dart.lineLength": 120,
-  "[dart]": {
-    "editor.rulers": [
-      120
-    ]
-  }
-}
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+.\.tools\flutter\bin\flutter.bat pub get
+.\.tools\flutter\bin\flutter.bat build apk --debug
 ```
 
-Also the code is not very well documented yet so sorry in advance to anyone trying to read it.
+L'APK debug viene installato sul dispositivo di test con ADB. Il pacchetto è
+`dev.stickeratelier.app`; l'authority del provider è
+`dev.stickeratelier.app.stickercontentprovider`.
 
-## TODO
+## Privacy
 
-Some features I plan to work on in the future
+L'app è offline: non include il permesso `INTERNET` e non invia dati. La ricerca
+dei Google Fonts è opzionale e richiede una chiave passata in build con
+`--dart-define=GOOGLE_FONTS_API_KEY=...`; i font bundled funzionano comunque.
+Nessun dato personale va committato: `_input/` è gitignored.
 
-- [ ] Selecting multiple packs at once in the home screen
-- [ ] Add option to add a background to texts
-- [ ] Image layers on stickers
-- [ ] Start with an existing sticker
-- [ ] Create animated stickers from gifs
-- [ ] Crop and rotate videos
+## Licenza
 
-## iOS Support
+GPL-3.0. Il progetto deriva da `lolocomotive/stickers` (GPL-3.0) e mantiene le
+attribuzioni originali. Le dipendenze vendorizzate in `third_party/` mantengono
+le rispettive licenze.
 
-I don't own any Apple devices, therefore I can't build for iOS nor test the iOS app. It's a flutter
-app so it should more or less work.
-If you want to add iOS support, you're welcome! Here's some things to look out for:
-
-- `image_editor` would have to be modified to support WEBP on iOS (I only added support for WEBP on
-  Android)
-- `whatsapp_stickers_plus` package might not work (it didn't on Android).
-- Many widgets would have to be replaced with their `.adaptive` equivalent if you want it to look
-  like an iOS app
+StickerAtelier non è affiliato, associato o approvato da WhatsApp/Meta.
+"WhatsApp" è un marchio dei rispettivi proprietari.

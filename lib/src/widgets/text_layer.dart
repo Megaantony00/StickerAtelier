@@ -6,6 +6,7 @@ import 'package:stickers/src/dialogs/edit_text_dialog.dart';
 import 'package:stickers/src/fonts_api/fonts_registry.dart';
 import 'package:stickers/src/pages/edit_page.dart';
 
+// ignore: must_be_immutable
 class TextLayer extends StatefulWidget implements EditorLayer {
   final EditorText text;
   TextLayerState? state;

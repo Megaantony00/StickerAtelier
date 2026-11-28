@@ -5,10 +5,11 @@ import 'package:extended_image/extended_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:stickers/src/api_keys.dart';
 import 'package:stickers/src/constants.dart';
 import 'package:stickers/src/fonts_api/fonts_models.dart';
 import 'package:stickers/src/fonts_api/fonts_registry.dart';
+
+const String fontsKey = String.fromEnvironment('GOOGLE_FONTS_API_KEY');
 
 String apiURL = "https://www.googleapis.com/webfonts/v1/webfonts";
 /*
