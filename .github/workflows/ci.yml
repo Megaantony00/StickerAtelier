@@ -39,5 +39,11 @@ jobs:
             echo "No app tests yet"
           fi
 
+      - name: pack_core tests
+        run: |
+          cd packages/pack_core
+          dart pub get
+          dart test
+
       - name: Build debug APK
         run: flutter build apk --debug

@@ -12,16 +12,18 @@ Studio offline per sticker pack WhatsApp su Android. Fork GPLv3 di
 ## Stato
 
 Fase 0 completata: fork, rebrand, dipendenze vendorizzate, CI, build debug e
-release verdi, installazione e avvio sul tablet. Prossimo passo: `pack_core` e
-import/export. Il piano completo è in [`docs/PIANO.md`](docs/PIANO.md); i bug
-noti e le regressioni sono in [`BUGFIXES.md`](BUGFIXES.md).
+release verdi, installazione e avvio sul tablet. `pack_core` ha modelli,
+validazione e probe WebP con 24 test. Prossimo passo: codec `.wastickers`/zip e
+integrazione import/export. Il piano completo è in
+[`docs/PIANO.md`](docs/PIANO.md); i bug noti e le regressioni sono in
+[`BUGFIXES.md`](BUGFIXES.md).
 
 ## Struttura
 
 ```
 lib/                 app Flutter
 android/             integrazione Android e provider WhatsApp
-packages/pack_core/  core portabile (in arrivo)
+packages/pack_core/  core portabile (in sviluppo)
 third_party/         dipendenze forkate e vendorizzate
 docs/                piano e documentazione
 _input/              materiale di test locale, gitignored

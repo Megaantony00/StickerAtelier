@@ -1,0 +1,11 @@
+name: pack_core
+description: Pure Dart core models, validation and WebP probing for StickerAtelier.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.3.1 <4.0.0'
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

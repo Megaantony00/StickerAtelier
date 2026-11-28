@@ -13,6 +13,7 @@ analyzer:
     - android/**
     - third_party/**
     - .tools/**
+    - packages/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
