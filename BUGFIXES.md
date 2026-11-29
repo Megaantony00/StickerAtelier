@@ -185,8 +185,8 @@ questo file e controllare le voci `da verificare`.
   Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
 - `flutter build apk --debug`: **ok**, `app-debug.apk` 160.7 MB.
 - `flutter build apk --release`: **ok**, `app-release.apk` 56.7 MB.
-- `flutter build apk --release --split-per-abi`: armeabi-v7a 18.7 MB,
-  arm64-v8a 21.0 MB, x86_64 22.5 MB.
+- `flutter build apk --release --split-per-abi`: armeabi-v7a 20.1 MB,
+  arm64-v8a 22.0 MB, x86_64 23.6 MB.
 - Release: `minSdk=26`, `targetSdk=36`, **nessun permesso INTERNET o
   ACCESS_NETWORK_STATE**, provider
   `dev.stickeratelier.app.stickercontentprovider`.
