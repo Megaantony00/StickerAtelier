@@ -150,12 +150,27 @@ questo file e controllare le voci `da verificare`.
 - File: `android/app/build.gradle`.
 - Regressione: l'APK dichiara `minSdk=26` (verificato debug e release).
 
+### BUG-014 — Pack esportato senza tray icon
+
+- Stato: **osservato**
+- Sintomo: `ADV-2.zip` (export dell'app) non contiene il tray; la validazione
+  restituisce `pack.trayMissing`.
+- Causa: `exportPack` copia il tray solo se `pack.trayIcon != null`; un pack
+  senza tray viene esportato comunque.
+- Correzione proposta: generare un tray 96×96 dal primo sticker o chiedere una
+  scelta prima dell'export/import; validare prima di esportare.
+- File: `lib/src/data/load_store.dart`, `packages/pack_core`.
+- Regressione: importare `ADV-2` e verificare tray generato oppure errore
+  azionabile.
+
 ### Verifica build — 2026-11-29
 
 - Toolchain: Flutter 3.38.10, Dart 3.10.9, Gradle 8.14, AGP 8.13.0,
   Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
 - `flutter build apk --debug`: **ok**, `app-debug.apk` 160.7 MB.
 - `flutter build apk --release`: **ok**, `app-release.apk` 56.7 MB.
+- `flutter build apk --release --split-per-abi`: armeabi-v7a 18.7 MB,
+  arm64-v8a 21.0 MB, x86_64 22.5 MB.
 - Release: `minSdk=26`, `targetSdk=36`, **nessun permesso INTERNET o
   ACCESS_NETWORK_STATE**, provider
   `dev.stickeratelier.app.stickercontentprovider`.

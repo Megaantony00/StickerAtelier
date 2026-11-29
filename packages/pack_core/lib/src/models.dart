@@ -47,6 +47,9 @@ class PackInfo {
     required this.animated,
     required this.stickers,
     this.trayIcon,
+    this.publisherWebsite,
+    this.privacyPolicyWebsite,
+    this.licenseAgreementWebsite,
   });
 
   final String identifier;
@@ -56,4 +59,7 @@ class PackInfo {
   final bool animated;
   final List<StickerInfo> stickers;
   final TrayInfo? trayIcon;
+  final String? publisherWebsite;
+  final String? privacyPolicyWebsite;
+  final String? licenseAgreementWebsite;
 }

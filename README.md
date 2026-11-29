@@ -62,6 +62,14 @@ Oppure:
 .\scripts\build.ps1
 ```
 
+L'APK release universale pesa circa 57 MB perché contiene le librerie native
+per tutte le ABI. Con `--split-per-abi` si ottengono circa 19-23 MB per ABI:
+
+```powershell
+.\scripts\build.ps1
+.\tools\flutter-3.38\flutter\bin\flutter.bat build apk --release --split-per-abi
+```
+
 L'APK debug viene installato sul dispositivo di test con ADB. Il pacchetto è
 `dev.stickeratelier.app`; l'authority del provider è
 `dev.stickeratelier.app.stickercontentprovider`.

@@ -1,8 +1,9 @@
 # StickerAtelier — Piano tecnico MVP
 
 Data: 2026-11-28
-Stato: Fase 0 completata (2026-11-29); `pack_core` base implementato con 24
-test; prossimo passo codec `.wastickers`/zip e integrazione import/export.
+Stato: Fase 0 completata (2026-11-29); `pack_core` include modelli, validazione,
+parser WebP e codec `.wastickers`/zip con 32 test; prossimo passo integrazione
+import/export nell'app e repository.
 
 ## 0. Decisioni bloccate
 
