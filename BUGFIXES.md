@@ -187,6 +187,28 @@ questo file e controllare le voci `da verificare`.
   `lib/src/data/whatsapp_stickers_importer.dart`.
 - Regressione: `flutter test` (4 test import WhatsApp) verde.
 
+### BUG-016 — WhatsApp rifiuta i pack animati con `handleStickerPackPreviewResult/failed`
+
+- Stato: **verificato**
+- Sintomo: WhatsApp apriva la schermata di anteprima ma rifiutava il pack
+  animato con `handleStickerPackPreviewResult/failed`; i pack statici
+  funzionavano.
+- Causa: il plugin vendorizzato `whatsapp_stickers_plus` salvava nel manifest
+  del provider i percorsi assoluti dei file, appiattiti con `mzn_fd_`. Il nome
+  risultante per il tray e per gli sticker superava il limite di 128 caratteri
+  accettato da WhatsApp. Il pack statico stava sotto il limite (tray 120
+  caratteri), quelli animati no (tray 129-131, sticker 137).
+- Correzione: il manifest del provider usa ora i soli nomi file
+  (`tray.png`, `sticker_0.webp`, ...); provider e loader li risolvono in
+  `app_flutter/packs/<identifier>/<file>`. Aggiunta la migrazione dei vecchi
+  percorsi `mzn_fd_`. Aggiunta anche la colonna
+  `sticker_accessibility_text` al contratto del provider.
+- File: `third_party/whatsapp_stickers_plus/android/.../ConfigFileManager.java`,
+  `StickerContentProvider.java`, `StickerPackLoader.java`.
+- Regressione: importato `Demo Pack Animated 3` (3 sticker animati 512×512,
+  12 frame, 1,2 s), aggiunto a WhatsApp, preview animata, sticker inviato e
+  **Consegnato**. Verificato anche il pack statico `Demo Pack`.
+
 ### Verifica automatica — 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
@@ -209,6 +231,9 @@ questo file e controllare le voci `da verificare`.
 - Aggiunto a WhatsApp tramite il provider dell'app; comparso nel pannello
   sticker e verificato in “Gestisci”.
 - Sticker inviato e consegnato al contatto concordato.
+- Pack demo animato `Demo Pack Animated 3` (3 sticker animati 512×512,
+  12 frame, 1,2 s) importato, aggiunto a WhatsApp, anteprima animata
+  verificata e sticker inviato e consegnato.
 - La schermata biometrica è stata lasciata all'utente, senza tap o bypass.
 - Release 0.1.0 (versionCode 2001) reinstallata sul telefono; nessun permesso
   di rete.

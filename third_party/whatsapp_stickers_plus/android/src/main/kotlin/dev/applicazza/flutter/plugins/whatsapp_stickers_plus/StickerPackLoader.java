@@ -21,6 +21,8 @@ import android.os.ParcelFileDescriptor;
 import android.text.TextUtils;
 import android.util.Log;
 
+import io.flutter.util.PathUtils;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -159,14 +161,24 @@ class StickerPackLoader {
         return stickers;
     }
 
-    static private AssetFileDescriptor fetchFile(AssetManager am, @NonNull final String fileName) {
-        return (fileName.contains("mzn_ad_")) ? fetchAssetFile(am, fileName) : fetchNonAssetFile(fileName);
+    static private AssetFileDescriptor fetchFile(AssetManager am, @NonNull final String identifier,
+            @NonNull final String fileName, @NonNull final Context context) {
+        return (fileName.contains("mzn_ad_"))
+                ? fetchAssetFile(am, fileName)
+                : fetchNonAssetFile(identifier, fileName, context);
     }
 
-    static private AssetFileDescriptor fetchNonAssetFile(final String fileName) {
+    static private AssetFileDescriptor fetchNonAssetFile(@NonNull final String identifier,
+            final String fileName, @NonNull final Context context) {
         try {
-            String fname = fileName.replace("mzn_fd_", File.separator);
-            final File file = new File(fname);
+            final File file;
+            if (fileName.contains("mzn_fd_")) {
+                // Older config format: the whole absolute path was flattened.
+                file = new File(fileName.replace("mzn_fd_", File.separator));
+            } else {
+                final File packsDir = new File(PathUtils.getDataDirectory(context), "packs");
+                file = new File(new File(packsDir, identifier), fileName);
+            }
             return new AssetFileDescriptor(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), 0,
                     AssetFileDescriptor.UNKNOWN_LENGTH);
         } catch (final IOException e) {
@@ -192,8 +204,14 @@ class StickerPackLoader {
     static byte[] fetchStickerAsset(@NonNull final String identifier, @NonNull final String name, Context context)
             throws IOException {
 
-        InputStream inputStream = fetchFile(context.getAssets(), name).createInputStream();
+        final AssetFileDescriptor descriptor = fetchFile(context.getAssets(), identifier, name, context);
         final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        if (descriptor == null) {
+            String stickerFileName = name.replace("mzn_ad_", File.separator);
+            stickerFileName = stickerFileName.replace("mzn_fd_", File.separator);
+            throw new IOException("cannot read sticker asset:" + stickerFileName);
+        }
+        InputStream inputStream = descriptor.createInputStream();
         if (inputStream == null) {
             String stickerFileName = name.replace("mzn_ad_", File.separator);
             stickerFileName = stickerFileName.replace("mzn_fd_", File.separator);

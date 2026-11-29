@@ -90,8 +90,10 @@ public class ConfigFileManager {
             name = name.replace("assets://", "");
             name = name.replace("/", "mzn_ad_");
         } else if (name.contains("file://")) {
-            name = name.replace("file://", "");
-            name = name.replace("/", "mzn_fd_");
+            name = new File(name.replace("file://", "")).getName();
+        } else if (name.contains("mzn_fd_")) {
+            // Migrate older config files that stored the whole absolute path.
+            name = name.substring(name.lastIndexOf("mzn_fd_") + "mzn_fd_".length());
         }
         return name;
     }

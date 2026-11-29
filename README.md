@@ -1,50 +1,53 @@
 # StickerAtelier
 
-Studio offline per sticker pack WhatsApp su Android. Fork GPLv3 di
-[lolocomotive/stickers](https://github.com/lolocomotive/stickers), in sviluppo.
+Offline WhatsApp sticker pack studio for Android. GPLv3 fork of
+[lolocomotive/stickers](https://github.com/lolocomotive/stickers), in active
+development.
 
 - Android 8+ (`minSdk 26`), target SDK 36
-- Flutter per la UI, Kotlin/NDK per la pipeline media
-- Distribuzione solo GitHub
-- Nessuna pubblicità, nessun account, nessuna telemetria
-- Editor statico, import/export, import dalla cartella WhatsApp
-- Compressione automatica degli statici: 512×512, ≤100 KB, tray 96×96
-- Pack animati in sola lettura (pass-through, nessuna modifica ai frame)
-- Interfaccia inglese e italiano; all'avvio usa la lingua di sistema con
-  fallback all'inglese
+- Flutter UI, Kotlin/NDK media pipeline
+- GitHub-only distribution
+- No ads, no accounts, no telemetry
+- Static editor, import/export, import from the WhatsApp sticker folder
+- Automatic static normalization: 512×512, ≤100 KB, 96×96 tray icon
+- Animated packs are read-only (pass-through, frames are never modified)
+- English and Italian UI; uses the system language on first launch, with
+  English fallback
 
-## Stato
+## Status
 
-Fase 0 completata: fork, rebrand, dipendenze vendorizzate, CI, build debug e
-release verdi, installazione e avvio sul tablet. `pack_core` ha modelli,
-validazione, probe WebP e codec `.wastickers`/ZIP con 37 test. Import/export
-integrati e verificati sul tablet con i pack reali, inclusa la generazione
-automatica del tray quando manca. Il provider è stato verificato anche su
-WhatsApp: un pack demo generico è stato aggiunto e uno sticker è stato inviato.
+Phase 0 is complete: fork, rebrand, vendored dependencies, CI, green debug and
+release builds, and a successful install/launch on the test tablet. `pack_core`
+contains models, validation, the WebP probe and the `.wastickers`/ZIP codecs,
+covered by 37 tests. Import/export is integrated and verified on the tablet with
+real packs, including automatic tray generation when the icon is missing. The
+ContentProvider was also verified with WhatsApp for both a static and an
+animated demo pack: the animated pack was added, its preview animated, and a
+sticker was sent and delivered.
 
-Sono stati aggiunti l'import multi-selezione dalla cartella WhatsApp (statici e
-animati separati in due pack), la normalizzazione automatica degli sticker
-statici prima dell'invio e il blocco dell'editing dei pack animati. La suite
-dell'app ha 7 test (traduzioni, import WhatsApp e blocco editing animati);
-`pack_core` ne ha 37. Prossimo passo: test di un pack animato su WhatsApp,
-rifinitura UI/editor e auto-updater interno. Il piano completo è in
-[`docs/PIANO.md`](docs/PIANO.md); i bug noti e le regressioni sono in
+Recent additions: multi-select import from the WhatsApp sticker folder
+(static and animated files are split into separate packs), automatic
+normalization of static stickers before sending, and a read-only mode for
+animated packs. The app suite has 7 tests (translations, WhatsApp import and
+animated-pack read-only behavior); `pack_core` has 37. Next steps: polish the
+UI/editor and add the internal updater. The full plan is in
+[`docs/PIANO.md`](docs/PIANO.md); known bugs and regression checks are in
 [`BUGFIXES.md`](BUGFIXES.md).
 
-## Struttura
+## Layout
 
 ```
-lib/                 app Flutter
-android/             integrazione Android e provider WhatsApp
-packages/pack_core/  core portabile (in sviluppo)
-third_party/         dipendenze forkate e vendorizzate
-docs/                piano e documentazione
-_input/              materiale di test locale, gitignored
+lib/                 Flutter app
+android/             Android integration and WhatsApp provider
+packages/pack_core/  portable core (in development)
+third_party/         forked and vendored dependencies
+docs/                plan and documentation
+_input/              local test material, gitignored
 ```
 
-## Build locale
+## Local build
 
-Prerequisiti:
+Requirements:
 
 - Flutter 3.38.10 (stable)
 - JDK 21
@@ -52,7 +55,7 @@ Prerequisiti:
 - NDK `29.0.14206865`
 - CMake `3.22.1`
 
-Comandi:
+Commands:
 
 ```bash
 flutter pub get
@@ -62,7 +65,7 @@ flutter build apk --debug
 flutter build apk --release
 ```
 
-Test del core portabile:
+Portable core tests:
 
 ```bash
 cd packages/pack_core
@@ -70,7 +73,7 @@ dart pub get
 dart test
 ```
 
-Su Windows, con il SDK portabile del progetto:
+On Windows, using the project-local SDK:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
@@ -78,50 +81,50 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 .\.tools\flutter-3.38\flutter\bin\flutter.bat build apk --debug
 ```
 
-Oppure:
+Or:
 
 ```powershell
 .\scripts\build.ps1
 ```
 
-L'APK release universale pesa circa 60 MB perché contiene le librerie native
-per tutte le ABI. Con `--split-per-abi` si ottengono circa 20-24 MB per ABI:
+The universal release APK is about 60 MB because it contains native libraries
+for every ABI. With `--split-per-abi` each APK is about 20-24 MB:
 
 ```powershell
 .\scripts\build.ps1
 .\tools\flutter-3.38\flutter\bin\flutter.bat build apk --release --split-per-abi
 ```
 
-L'APK debug viene installato sul dispositivo di test con ADB. Il pacchetto è
-`dev.stickeratelier.app`; l'authority del provider è
+The debug APK is installed on the test device with ADB. The package is
+`dev.stickeratelier.app`; the provider authority is
 `dev.stickeratelier.app.stickercontentprovider`.
 
 ## Privacy
 
-La build **release** non include `INTERNET` né `ACCESS_NETWORK_STATE` e non
-invia dati. La build **debug** include `INTERNET` perché serve al tooling
-Flutter (hot reload/VM service). La ricerca dei Google Fonts è opzionale e
-richiede una chiave passata in build con
-`--dart-define=GOOGLE_FONTS_API_KEY=...`; i font bundled funzionano comunque.
-Nessun dato personale va committato: `_input/` è gitignored.
+The **release** build does not include `INTERNET` or `ACCESS_NETWORK_STATE` and
+does not send data. The **debug** build includes `INTERNET` for the Flutter
+tooling (hot reload/VM service). Google Fonts search is optional and requires a
+key passed at build time with
+`--dart-define=GOOGLE_FONTS_API_KEY=...`; bundled fonts work without it. No
+personal data is committed: `_input/` is gitignored.
 
-L'auto-updater interno è pianificato ma non ancora implementato. Quando verrà
-aggiunto, userà un manifest GitHub Releases configurabile, mostrerà changelog e
-richiederà conferma prima dell'installazione; sarà l'unico caso in cui la
-release userà la rete, con consenso esplicito.
+The internal updater is planned but not implemented yet. When added, it will
+use a configurable GitHub Releases manifest, show a cumulative changelog and
+require user confirmation before installation; it will be the only case where
+the release build uses the network, with explicit consent.
 
-## Asset grafici
+## Graphics
 
-L'icona è ancora quella upstream. I prompt per generare l'icona definitiva e
-le immagini orizzontali coerenti per README e demo sono in
-[`docs/ASSET_PROMPTS.md`](docs/ASSET_PROMPTS.md): prima si sceglie l'icona, poi
-la si usa come reference per tutte le altre immagini.
+The app icon is still the upstream one. Prompts for the final icon and for the
+coherent horizontal README/demo images are in
+[`docs/ASSET_PROMPTS.md`](docs/ASSET_PROMPTS.md): pick the icon first, then use
+it as the reference for every other image.
 
-## Licenza
+## License
 
-GPL-3.0. Il progetto deriva da `lolocomotive/stickers` (GPL-3.0) e mantiene le
-attribuzioni originali. Le dipendenze vendorizzate in `third_party/` mantengono
-le rispettive licenze.
+GPL-3.0. This project is derived from `lolocomotive/stickers` (GPL-3.0) and
+keeps the original attributions. Vendored dependencies in `third_party/` keep
+their respective licenses.
 
-StickerAtelier non è affiliato, associato o approvato da WhatsApp/Meta.
-"WhatsApp" è un marchio dei rispettivi proprietari.
+StickerAtelier is not affiliated with, associated with, or endorsed by
+WhatsApp/Meta. "WhatsApp" is a trademark of its respective owners.

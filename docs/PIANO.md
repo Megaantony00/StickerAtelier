@@ -4,10 +4,11 @@ Data: 2026-11-28
 Stato: Fase 0 completata (2026-11-29); `pack_core` include modelli, validazione,
 parser WebP e codec `.wastickers`/zip con 37 test; import/export integrati e
 verificati sul tablet (statici, animati, tray mancante); provider verificato su
-WhatsApp con un pack demo e invio sticker. Aggiunti import multi-selezione dalla
-cartella WhatsApp, normalizzazione automatica degli statici (512×512, ≤100 KB,
-tray 96×96) e blocco dell'editing dei pack animati; 7 test app. Prossimo passo:
-test di un pack animato su WhatsApp, auto-updater interno e rifinitura UI.
+WhatsApp con un pack demo statico e uno animato: aggiunta, preview animata,
+invio e consegna. Aggiunti import multi-selezione dalla cartella WhatsApp,
+normalizzazione automatica degli statici (512×512, ≤100 KB, tray 96×96) e
+blocco dell'editing dei pack animati; 7 test app. Prossimo passo: auto-updater
+interno e rifinitura UI.
 
 ## 0. Decisioni bloccate
 
@@ -298,13 +299,13 @@ Verificato sul telefono (Android 15, app `de.loicezt.stickers` 1.3.0,
 
 ## 11. Prossimi passi
 
-1. Testare un pack animato generico su WhatsApp: import, aggiunta e invio.
-2. Implementare l'auto-updater interno: manifest GitHub configurabile,
-   download, verifica hash, changelog e conferma prima dell'installazione.
-   Richiede `INTERNET` nella release solo per il controllo aggiornamenti.
-3. Rifinire UI e branding: icona, screenshot demo con "Demo Pack" e immagini
+1. Implementare l'auto-updater interno: manifest GitHub configurabile,
+   download, verifica hash, changelog cumulativo e conferma prima
+   dell'installazione. Richiede `INTERNET` nella release solo per il controllo
+   aggiornamenti.
+2. Rifinire UI e branding: icona, screenshot demo con "Demo Pack" e immagini
    orizzontali coerenti per il README.
-4. Ampliare i test: contratto del provider, regressioni UI e build CI release
+3. Ampliare i test: contratto del provider, regressioni UI e build CI release
    con split per ABI.
-5. Preparare la chiave di firma release e la prima release GitHub, solo dopo
+4. Preparare la chiave di firma release e la prima release GitHub, solo dopo
    conferma esplicita dell'utente.

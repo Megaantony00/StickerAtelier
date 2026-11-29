@@ -22,6 +22,8 @@ import android.os.ParcelFileDescriptor;
 import android.text.TextUtils;
 import android.util.Log;
 
+import io.flutter.util.PathUtils;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -60,6 +62,7 @@ public class StickerContentProvider extends ContentProvider {
 
     public static final String STICKER_FILE_NAME_IN_QUERY = "sticker_file_name";
     public static final String STICKER_FILE_EMOJI_IN_QUERY = "sticker_emoji";
+    public static final String STICKER_FILE_ACCESSIBILITY_TEXT_IN_QUERY = "sticker_accessibility_text";
 
     /**
      * Do not change the values in the UriMatcher because otherwise, WhatsApp will
@@ -235,11 +238,19 @@ public class StickerContentProvider extends ContentProvider {
     private Cursor getStickersForAStickerPack(@NonNull Uri uri) {
         final String identifier = uri.getLastPathSegment();
         MatrixCursor cursor = new MatrixCursor(
-                new String[] { STICKER_FILE_NAME_IN_QUERY, STICKER_FILE_EMOJI_IN_QUERY });
+                new String[] {
+                        STICKER_FILE_NAME_IN_QUERY,
+                        STICKER_FILE_EMOJI_IN_QUERY,
+                        STICKER_FILE_ACCESSIBILITY_TEXT_IN_QUERY,
+                });
         for (StickerPack stickerPack : getStickerPackList()) {
             if (identifier.equals(stickerPack.identifier)) {
                 for (Sticker sticker : stickerPack.getStickers()) {
-                    cursor.addRow(new Object[] { sticker.imageFileName, TextUtils.join(",", sticker.emojis) });
+                    cursor.addRow(new Object[] {
+                            sticker.imageFileName,
+                            TextUtils.join(",", sticker.emojis),
+                            null,
+                    });
                 }
             }
         }
@@ -286,13 +297,19 @@ public class StickerContentProvider extends ContentProvider {
 
     private AssetFileDescriptor fetchNonAssetFile(final Uri uri, final String fileName, final String identifier) {
         try {
-            String fname = fileName.replace("mzn_fd_", File.separator);
-            final File file = new File(fname);
+            final File file;
+            if (fileName.contains("mzn_fd_")) {
+                // Older config format: the whole absolute path was flattened.
+                file = new File(fileName.replace("mzn_fd_", File.separator));
+            } else {
+                final File packsDir = new File(
+                        PathUtils.getDataDirectory(Objects.requireNonNull(getContext())), "packs");
+                file = new File(new File(packsDir, identifier), fileName);
+            }
             return new AssetFileDescriptor(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), 0,
                     AssetFileDescriptor.UNKNOWN_LENGTH);
         } catch (final IOException e) {
-            Log.e(Objects.requireNonNull(getContext()).getPackageName(),
-                    "IOException when getting asset file, uri:" + uri, e);
+            Log.e("StickerProvider", "IOException when getting asset file, uri:" + uri, e);
             return null;
         }
     }
