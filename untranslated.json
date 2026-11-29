@@ -40,7 +40,9 @@
     "save",
     "retry",
     "updateManifestUrl",
-    "updateDownloaded"
+    "updateDownloaded",
+    "whatsappRejectedPack",
+    "whatsappProviderUnavailable"
   ],
 
   "fr": [
@@ -84,7 +86,9 @@
     "save",
     "retry",
     "updateManifestUrl",
-    "updateDownloaded"
+    "updateDownloaded",
+    "whatsappRejectedPack",
+    "whatsappProviderUnavailable"
   ],
 
   "ru": [
@@ -128,6 +132,8 @@
     "save",
     "retry",
     "updateManifestUrl",
-    "updateDownloaded"
+    "updateDownloaded",
+    "whatsappRejectedPack",
+    "whatsappProviderUnavailable"
   ]
 }

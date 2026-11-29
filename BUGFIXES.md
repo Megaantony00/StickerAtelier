@@ -36,7 +36,7 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-003 — Sticker statico oltre 100 KB rifiutato
 
-- Stato: **corretto, da verificare su dispositivo**
+- Stato: **verificato**
 - Riferimento: upstream issue #20.
 - Sintomo: un pack con sticker statico >100 KB non viene aggiunto a WhatsApp.
 - Correzione: `StickerPack.normalizeStaticStickers()` ricodifica gli statici
@@ -45,33 +45,41 @@ questo file e controllare le voci `da verificare`.
   dell'invio; i pack animati sono esclusi.
 - File: `lib/src/data/sticker_pack.dart`, `lib/src/data/load_store.dart`,
   `lib/src/data/pack_bridge.dart`.
-- Regressione: importare uno sticker statico oltre 100 KB, verificare che il
-  file finale sia 512×512 e ≤100 KB prima dell'invio. Il sample reale
-  `STK-20261111-WA0002.webp` (120544 byte) non è ancora stato ritestato sul
-  dispositivo.
+- Regressione: importato un pack con 3 copie di
+  `STK-20261111-WA0002.webp` (120.544 byte). Dopo l'import i file sono
+  512×512 e 8.046 byte ciascuno, quindi sotto il limite di 100 KB.
 
 ### BUG-004 — Provider non trovato su custom ROM
 
-- Stato: **da verificare**
+- Stato: **da verificare (nessun custom ROM disponibile)**
 - Riferimento: upstream issue #15.
-- Correzione proposta: verifica authority/package visibility e messaggio d'errore
-  utile.
-- Regressione: test su custom ROM o dispositivo con provider non risolto.
+- Correzione: aggiunto il riconoscimento degli errori di provider/authority e
+  un messaggio localizzato che chiede di verificare WhatsApp installato e
+  aggiornato.
+- File: `lib/src/data/whatsapp_error.dart`, `lib/src/util.dart`.
+- Regressione: test unitario di classificazione; manca il test su un custom
+  ROM reale.
 
 ### BUG-005 — Errori di aggiunta pack non mostrati
 
-- Stato: **da verificare**
+- Stato: **corretto, verificato con test unitario**
 - Riferimento: upstream issue #39.
-- Correzione proposta: mappare `validation_error` e mostrare un messaggio chiaro.
-- Regressione: simulare un errore e verificare la UI.
+- Correzione: gli errori `handleStickerPackPreviewResult/failed`,
+  `validation_error` e `invalid pack` vengono mappati su un messaggio
+  localizzato che spiega i limiti WhatsApp (3-30 sticker, 512×512, dimensioni,
+  tray). Gli errori di provider hanno un messaggio separato.
+- File: `lib/src/data/whatsapp_error.dart`, `lib/src/util.dart`,
+  `lib/l10n/app_en.arb`, `lib/l10n/app_it.arb`.
+- Regressione: `test/whatsapp_error_test.dart`; non è stato forzato un rifiuto
+  reale da WhatsApp sul dispositivo.
 
 ### BUG-006 — Preview/aggiunta video oltre 10 s fallisce
 
-- Stato: **da verificare**
+- Stato: **obsoleto**
 - Riferimento: upstream issue #22 e #40.
-- Correzione proposta: trim/validazione della durata prima dell'export.
-- Regressione: video da 10 s e 10,5 s; il secondo deve essere rifiutato con
-  messaggio.
+- Nota: l'aggiunta di video ai pack animati è bloccata dal pass-through; la
+  route `/crop_video` non è più raggiungibile dalla UI. Il codice video resta
+  nel fork ma non fa parte del flusso di creazione sticker.
 
 ## Build e setup
 
@@ -212,17 +220,17 @@ questo file e controllare le voci `da verificare`.
 ### Verifica automatica — 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 15 test verdi (parità ARB EN/IT, locale IT generata, import
+- `flutter test`: 18 test verdi (parità ARB EN/IT, locale IT generata, import
   statici, separazione statici/animati, file invalidi, dimensioni errate,
   blocco editing animati con preview sola lettura, confronto versioni,
-  parsing manifest GitHub/custom/singola release, download, checksum errato e verifica
-  SHA-256 con server HTTP locale).
+  parsing manifest GitHub/custom/singola release, download, checksum errato, verifica
+  SHA-256 con server HTTP locale e classificazione errori WhatsApp).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
 - `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.5 MB,
   arm64-v8a 22.4 MB, x86_64 24.0 MB. La release include `INTERNET` e
   `REQUEST_INSTALL_PACKAGES` per l'updater, non include
-  `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`, `versionCode=2001`.
+  `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`, `versionCode=2002` (split: 2002+offset ABI).
 - Non ancora verificati su dispositivo: blocco editing animati, import da
   cartella WhatsApp reale, compressione di uno sticker >100 KB e flusso
   completo di installazione dell'updater con un APK reale.
@@ -284,8 +292,8 @@ questo file e controllare le voci `da verificare`.
   `REQUEST_INSTALL_PACKAGES` per l'updater, nessun `ACCESS_NETWORK_STATE`,
   provider `dev.stickeratelier.app.stickercontentprovider`.
 - Launcher e icona adattiva generate dall'asset fornito.
-- La release è firmata con la chiave debug perché `key.properties` non è
-  ancora configurato: serve una chiave release prima della distribuzione.
+- La release è firmata con la chiave release locale in `.keys/`; il certificato
+  SHA-256 è `ddaa573d30e67ee810fb0fc284dfaa667832e9c1850c38469ce49b447446c548`.
 
 ## Limitazioni note (non bug)
 

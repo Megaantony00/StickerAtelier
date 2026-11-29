@@ -1093,6 +1093,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update downloaded'**
   String get updateDownloaded;
+
+  /// No description provided for @whatsappRejectedPack.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp rejected the pack. Check the sticker count (3-30), 512x512 size, file limits and tray icon.'**
+  String get whatsappRejectedPack;
+
+  /// No description provided for @whatsappProviderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.'**
+  String get whatsappProviderUnavailable;
 }
 
 class _AppLocalizationsDelegate

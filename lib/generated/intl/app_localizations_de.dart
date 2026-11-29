@@ -533,4 +533,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateDownloaded => 'Update downloaded';
+
+  @override
+  String get whatsappRejectedPack =>
+      'WhatsApp rejected the pack. Check the sticker count (3-30), 512x512 size, file limits and tray icon.';
+
+  @override
+  String get whatsappProviderUnavailable =>
+      'WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.';
 }

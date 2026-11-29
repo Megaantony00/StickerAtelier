@@ -31,3 +31,6 @@ android/key.properties
 *.iml
 .DS_Store
 Thumbs.db
+
+# Local release signing material
+.keys/

@@ -165,5 +165,7 @@
   "save": "Salva",
   "retry": "Riprova",
   "updateManifestUrl": "URL manifest aggiornamenti",
-  "updateDownloaded": "Aggiornamento scaricato"
+  "updateDownloaded": "Aggiornamento scaricato",
+  "whatsappRejectedPack": "WhatsApp ha rifiutato il pack. Controlla numero sticker (3-30), dimensione 512x512, limiti dei file e tray icon.",
+  "whatsappProviderUnavailable": "WhatsApp non riesce a leggere il provider degli sticker. Verifica che WhatsApp sia installato e aggiornato."
 }

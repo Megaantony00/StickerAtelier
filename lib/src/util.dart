@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:stickers/generated/intl/app_localizations.dart';
+import 'package:stickers/src/data/whatsapp_error.dart';
 import 'package:stickers/src/data/sticker_pack.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
 import 'package:stickers/src/globals.dart';
@@ -28,7 +29,9 @@ String? authorValidator(String? value, BuildContext context) {
   return null;
 }
 
-Future<void> sendToWhatsappWithErrorHandling(StickerPack pack, BuildContext context) async {
+Future<void> sendToWhatsappWithErrorHandling(
+    StickerPack pack, BuildContext context) async {
+  final l10n = AppLocalizations.of(context)!;
   try {
     await pack.sendToWhatsapp();
   } on WhatsappStickersAlreadyAddedException catch (_) {
@@ -36,8 +39,9 @@ Future<void> sendToWhatsappWithErrorHandling(StickerPack pack, BuildContext cont
     showDialog(
       context: navigatorKey.currentContext!,
       builder: (_) => ErrorDialog(
-        title: AppLocalizations.of(context)!.couldnTAddStickerPack,
-        message: e.cause ?? e.runtimeType.toString(),
+        title: l10n.couldnTAddStickerPack,
+        message:
+            friendlyWhatsAppError(l10n, e.cause) ?? e.runtimeType.toString(),
       ),
     );
   } on PlatformException catch (e) {
@@ -45,18 +49,31 @@ Future<void> sendToWhatsappWithErrorHandling(StickerPack pack, BuildContext cont
       showDialog(
           context: navigatorKey.currentContext!,
           builder: (_) => ErrorDialog(
-              title: AppLocalizations.of(context)!.couldnTAddStickerPack,
-              message: AppLocalizations.of(context)!.whatsappNotInstalled));
+              title: l10n.couldnTAddStickerPack,
+              message: l10n.whatsappNotInstalled));
     } else {
       showDialog(
           context: navigatorKey.currentContext!,
-          builder: (_) =>
-              ErrorDialog(title: AppLocalizations.of(context)!.couldnTAddStickerPack, message: e.message ?? ""));
+          builder: (_) => ErrorDialog(
+              title: l10n.couldnTAddStickerPack,
+              message: friendlyWhatsAppError(l10n, e.message) ?? ""));
     }
   } on Exception catch (e) {
     showDialog(
         context: navigatorKey.currentContext!,
-        builder: (_) => ErrorDialog(title: AppLocalizations.of(context)!.couldnTAddStickerPack, message: e.toString()));
+        builder: (_) => ErrorDialog(
+            title: l10n.couldnTAddStickerPack, message: e.toString()));
+  }
+}
+
+String? friendlyWhatsAppError(AppLocalizations l10n, String? message) {
+  switch (classifyWhatsAppError(message)) {
+    case WhatsAppErrorKind.rejectedPack:
+      return l10n.whatsappRejectedPack;
+    case WhatsAppErrorKind.providerUnavailable:
+      return l10n.whatsappProviderUnavailable;
+    case WhatsAppErrorKind.unknown:
+      return message;
   }
 }
 
@@ -69,4 +86,3 @@ int colCount(double width) {
     return 9;
   }
 }
-

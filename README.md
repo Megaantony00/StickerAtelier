@@ -22,6 +22,12 @@ docs/                plan and documentation
 _input/              local test material, gitignored
 ```
 
+## Screenshots
+
+| Library | Animated pack (read-only) | Editor | Settings |
+|---|---|---|---|
+| ![](docs/screenshots/library.png) | ![](docs/screenshots/animated-pack.png) | ![](docs/screenshots/editor.png) | ![](docs/screenshots/settings.png) |
+
 ## Local build
 
 Requirements:
@@ -80,11 +86,10 @@ The app has an internal updater. The manifest URL is configurable from
 
 ```bash
 flutter build apk --release \
-  --dart-define=UPDATE_MANIFEST_URL=https://api.github.com/repos/OWNER/StickerAtelier/releases
+  --dart-define=UPDATE_MANIFEST_URL=https://api.github.com/repos/Megaantony00/StickerAtelier/releases
 ```
 
-The default is a GitHub Releases API URL; set it in Settings (or with the
-`--dart-define` above) when the repository path is known. The updater also
+The default points to the `Megaantony00/StickerAtelier` GitHub Releases API; change it in Settings or with the `--dart-define` above if the repository path differs. The updater also
 accepts a JSON manifest with a `releases` array; see
 [`docs/update-manifest.example.json`](docs/update-manifest.example.json). Each
 release must provide an Android APK and a SHA-256 checksum, either as the

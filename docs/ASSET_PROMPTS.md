@@ -121,3 +121,26 @@ branding, no real sticker packs, no people, no watermark.
 - Niente loghi WhatsApp/Meta, niente verde WhatsApp, niente nomi di pack reali.
 - Le immagini demo usano solo "Demo Pack" o nomi fittizi.
 - Esportare PNG/WebP ottimizzati; per il README preferire 1600×900.
+
+## 4. Hero orizzontale per GitHub (basato sull'icona scelta)
+
+Prompt da usare allegando l'icona StickerAtelier (quella con lo sticker a stella
+sorridente su sfondo indaco):
+
+```text
+Use the attached StickerAtelier icon as the exact style reference. Create a
+1600x900 horizontal hero image for the GitHub README. Match the icon's premium
+flat-vector clay style, palette, soft shadows and rounded sticker shapes.
+
+Scene: the icon's stacked sticker cards with the smiling star float slightly
+above an abstract deep-indigo surface. A coral sparkle and a teal paint brush
+stroke frame the right side. Keep the left third clean and uncluttered for a
+headline added later in HTML. No text, no letters, no numbers.
+
+Palette: deep indigo #1F1B4B, off-white #F7F5FF, teal #2EC4B6, coral #FF6B6B,
+warm yellow #FFD166. High contrast, cheerful but premium.
+
+No device mockup, no WhatsApp or Meta logos, no green branding, no real sticker
+packs, no people, no watermark. Wide 16:9 composition with generous negative
+space.
+```

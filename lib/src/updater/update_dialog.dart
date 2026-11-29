@@ -375,29 +375,58 @@ Future<void> showUpdateSourceDialog(
   BuildContext context, {
   required SettingsController controller,
 }) async {
-  final textController =
-      TextEditingController(text: controller.updateManifestUrl);
-  final formKey = GlobalKey<FormState>();
   final result = await showDialog<String>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(AppLocalizations.of(context)!.updateSource),
+    builder: (_) => _UpdateSourceDialog(
+      initialUrl: controller.updateManifestUrl,
+    ),
+  );
+  if (result != null && result.isNotEmpty) {
+    await controller.updateUpdateManifestUrl(result);
+  }
+}
+
+class _UpdateSourceDialog extends StatefulWidget {
+  const _UpdateSourceDialog({required this.initialUrl});
+
+  final String initialUrl;
+
+  @override
+  State<_UpdateSourceDialog> createState() => _UpdateSourceDialogState();
+}
+
+class _UpdateSourceDialogState extends State<_UpdateSourceDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialUrl);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(l10n.updateSource),
       content: Form(
-        key: formKey,
+        key: _formKey,
         child: TextFormField(
-          controller: textController,
+          controller: _controller,
           autofocus: true,
           keyboardType: TextInputType.url,
           decoration: InputDecoration(
-            labelText: AppLocalizations.of(context)!.updateManifestUrl,
-            helperText: AppLocalizations.of(context)!.updateSourceHint,
+            labelText: l10n.updateManifestUrl,
+            helperText: l10n.updateSourceHint,
           ),
           validator: (value) {
             final uri = Uri.tryParse(value?.trim() ?? '');
             if (uri == null ||
                 !uri.hasScheme ||
                 (uri.scheme != 'https' && uri.scheme != 'http')) {
-              return AppLocalizations.of(context)!.pleaseEnterAValidUrl;
+              return l10n.pleaseEnterAValidUrl;
             }
             return null;
           },
@@ -406,20 +435,16 @@ Future<void> showUpdateSourceDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(AppLocalizations.of(context)!.cancel),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () {
-            if (formKey.currentState?.validate() != true) return;
-            Navigator.pop(context, textController.text.trim());
+            if (_formKey.currentState?.validate() != true) return;
+            Navigator.pop(context, _controller.text.trim());
           },
-          child: Text(AppLocalizations.of(context)!.save),
+          child: Text(l10n.save),
         ),
       ],
-    ),
-  );
-  textController.dispose();
-  if (result != null && result.isNotEmpty) {
-    await controller.updateUpdateManifestUrl(result);
+    );
   }
 }

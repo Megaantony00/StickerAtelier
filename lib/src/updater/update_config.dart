@@ -3,7 +3,7 @@ import 'dart:io';
 
 const String defaultUpdateManifestUrl = String.fromEnvironment(
   'UPDATE_MANIFEST_URL',
-  defaultValue: 'https://api.github.com/repos/OWNER/StickerAtelier/releases',
+  defaultValue: 'https://api.github.com/repos/Megaantony00/StickerAtelier/releases',
 );
 
 const String updateMethodChannel = 'de.loicezt.stickers/updater';
