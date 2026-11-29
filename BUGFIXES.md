@@ -212,17 +212,42 @@ questo file e controllare le voci `da verificare`.
 ### Verifica automatica — 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 7 test verdi (parità ARB EN/IT, locale IT generata, import
+- `flutter test`: 15 test verdi (parità ARB EN/IT, locale IT generata, import
   statici, separazione statici/animati, file invalidi, dimensioni errate,
-  blocco editing animati con preview sola lettura).
+  blocco editing animati con preview sola lettura, confronto versioni,
+  parsing manifest GitHub/custom/singola release, download, checksum errato e verifica
+  SHA-256 con server HTTP locale).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
-- `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.2 MB,
-  arm64-v8a 22.1 MB, x86_64 23.7 MB. La release arm64 non contiene
-  `INTERNET` né `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`,
-  `versionCode=2001`.
+- `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.5 MB,
+  arm64-v8a 22.4 MB, x86_64 24.0 MB. La release include `INTERNET` e
+  `REQUEST_INSTALL_PACKAGES` per l'updater, non include
+  `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`, `versionCode=2001`.
 - Non ancora verificati su dispositivo: blocco editing animati, import da
-  cartella WhatsApp reale e compressione di uno sticker >100 KB.
+  cartella WhatsApp reale, compressione di uno sticker >100 KB e flusso
+  completo di installazione dell'updater con un APK reale.
+- Icona launcher e icona adattiva sostituite con l'asset fornito
+  (`assets/branding/icon.png`).
+
+### Aggiornamenti interni — 2026-11-29
+
+- Implementato l'updater in `lib/src/updater/`: manifest GitHub Releases API
+  o JSON custom, URL configurabile da **Impostazioni → Sorgente aggiornamenti**
+  e con `--dart-define=UPDATE_MANIFEST_URL=...`.
+- Changelog cumulativo: vengono mostrate tutte le release successive a quella
+  installata, non solo l'ultima.
+- Download solo su richiesta, verifica SHA-256 (campo `digest` GitHub,
+  `sha256` custom o asset `SHA256SUMS.txt`/`checksums.txt`), poi conferma
+  esplicita e installer Android tramite FileProvider. Nessuna installazione
+  silenziosa.
+- Aggiunti `INTERNET` e `REQUEST_INSTALL_PACKAGES` alla release; rimosso
+  `ACCESS_NETWORK_STATE`. Aggiunto provider
+  `dev.stickeratelier.app.fileprovider`.
+- Test: parsing GitHub/custom, confronto versioni, selezione ABI, download e
+  checksum con server HTTP locale.
+- Non ancora testato su dispositivo il flusso completo di download e
+  installazione con un APK reale.
+- Esempio manifest: `docs/update-manifest.example.json`.
 
 ### Verifica WhatsApp su telefono — 2026-11-29
 
@@ -235,8 +260,8 @@ questo file e controllare le voci `da verificare`.
   12 frame, 1,2 s) importato, aggiunto a WhatsApp, anteprima animata
   verificata e sticker inviato e consegnato.
 - La schermata biometrica è stata lasciata all'utente, senza tap o bypass.
-- Release 0.1.0 (versionCode 2001) reinstallata sul telefono; nessun permesso
-  di rete.
+- Release 0.1.0 (versionCode 2001) reinstallata sul telefono; da questa build
+  la release ha `INTERNET` e `REQUEST_INSTALL_PACKAGES` solo per l'updater.
 
 ### Verifica integrazione tablet — 2026-11-29
 
@@ -252,15 +277,13 @@ questo file e controllare le voci `da verificare`.
 
 - Toolchain: Flutter 3.38.10, Dart 3.10.9, Gradle 8.14, AGP 8.13.0,
   Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
-- `flutter build apk --debug`: **ok**, `app-debug.apk` 160.7 MB.
-- `flutter build apk --release`: **ok**, `app-release.apk` 56.7 MB.
-- `flutter build apk --release --split-per-abi`: armeabi-v7a 20.1 MB,
-  arm64-v8a 22.0 MB, x86_64 23.6 MB.
-- Release: `minSdk=26`, `targetSdk=36`, **nessun permesso INTERNET o
-  ACCESS_NETWORK_STATE**, provider
-  `dev.stickeratelier.app.stickercontentprovider`.
-- Installata e avviata sul tablet Android 16 senza crash; UI "My sticker
-  packs" visibile.
+- `flutter build apk --debug`: **ok**.
+- `flutter build apk --release --split-per-abi`: **ok**; armeabi-v7a 20.5 MB,
+  arm64-v8a 22.4 MB, x86_64 24.0 MB.
+- Release: `minSdk=26`, `targetSdk=36`, `INTERNET` e
+  `REQUEST_INSTALL_PACKAGES` per l'updater, nessun `ACCESS_NETWORK_STATE`,
+  provider `dev.stickeratelier.app.stickercontentprovider`.
+- Launcher e icona adattiva generate dall'asset fornito.
 - La release è firmata con la chiave debug perché `key.properties` non è
   ancora configurato: serve una chiave release prima della distribuzione.
 

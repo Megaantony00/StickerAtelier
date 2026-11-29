@@ -446,4 +446,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappImportAnimated => 'WhatsApp animated';
+
+  @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get updateSource => 'Update source';
+
+  @override
+  String get updateSourceHint => 'GitHub Releases API or a JSON manifest';
+
+  @override
+  String get updateAvailable => 'Update available';
+
+  @override
+  String get upToDate => 'You\'re up to date';
+
+  @override
+  String currentVersionLabel(String version) {
+    return 'Installed: $version';
+  }
+
+  @override
+  String latestVersionLabel(String version) {
+    return 'Latest: $version';
+  }
+
+  @override
+  String get releaseNotes => 'Release notes';
+
+  @override
+  String get downloadAndInstall => 'Download and install';
+
+  @override
+  String get downloadingUpdate => 'Downloading update...';
+
+  @override
+  String get verifyingUpdate => 'Verifying integrity...';
+
+  @override
+  String get updateChecking => 'Checking for updates...';
+
+  @override
+  String get installUpdateTitle => 'Install update';
+
+  @override
+  String get installUpdateMessage =>
+      'The APK was verified. Continue with the system installer?';
+
+  @override
+  String get installPermissionTitle => 'Permission required';
+
+  @override
+  String get installPermissionMessage =>
+      'Allow StickerAtelier to install unknown apps, then try again.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get updateError => 'Update failed';
+
+  @override
+  String get updateNoAsset =>
+      'No APK is available for this device in the latest release.';
+
+  @override
+  String get updateChecksumMissing =>
+      'The release has no SHA-256 checksum. Installation is blocked.';
+
+  @override
+  String get updateChecksumMismatch =>
+      'The downloaded file failed integrity verification.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get updateManifestUrl => 'Update manifest URL';
+
+  @override
+  String get updateDownloaded => 'Update downloaded';
 }

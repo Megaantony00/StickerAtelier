@@ -937,6 +937,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp animated'**
   String get whatsappImportAnimated;
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @updateSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Update source'**
+  String get updateSource;
+
+  /// No description provided for @updateSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Releases API or a JSON manifest'**
+  String get updateSourceHint;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateAvailable;
+
+  /// No description provided for @upToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re up to date'**
+  String get upToDate;
+
+  /// No description provided for @currentVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed: {version}'**
+  String currentVersionLabel(String version);
+
+  /// No description provided for @latestVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest: {version}'**
+  String latestVersionLabel(String version);
+
+  /// No description provided for @releaseNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Release notes'**
+  String get releaseNotes;
+
+  /// No description provided for @downloadAndInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and install'**
+  String get downloadAndInstall;
+
+  /// No description provided for @downloadingUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update...'**
+  String get downloadingUpdate;
+
+  /// No description provided for @verifyingUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying integrity...'**
+  String get verifyingUpdate;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates...'**
+  String get updateChecking;
+
+  /// No description provided for @installUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install update'**
+  String get installUpdateTitle;
+
+  /// No description provided for @installUpdateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The APK was verified. Continue with the system installer?'**
+  String get installUpdateMessage;
+
+  /// No description provided for @installPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission required'**
+  String get installPermissionTitle;
+
+  /// No description provided for @installPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow StickerAtelier to install unknown apps, then try again.'**
+  String get installPermissionMessage;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @updateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Update failed'**
+  String get updateError;
+
+  /// No description provided for @updateNoAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'No APK is available for this device in the latest release.'**
+  String get updateNoAsset;
+
+  /// No description provided for @updateChecksumMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The release has no SHA-256 checksum. Installation is blocked.'**
+  String get updateChecksumMissing;
+
+  /// No description provided for @updateChecksumMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded file failed integrity verification.'**
+  String get updateChecksumMismatch;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @updateManifestUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Update manifest URL'**
+  String get updateManifestUrl;
+
+  /// No description provided for @updateDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded'**
+  String get updateDownloaded;
 }
 
 class _AppLocalizationsDelegate

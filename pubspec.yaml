@@ -31,6 +31,7 @@ dependencies:
   pack_core:
     path: packages/pack_core
   image: ^4.5.4
+  crypto: ^3.0.6
 
   # Custom packages vendorizzati in third_party/
   matrix_gesture_detector:
@@ -96,3 +97,11 @@ flutter:
     - family: Roboto Mono
       fonts:
         - asset: assets/fonts/Roboto Mono.ttf
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/branding/icon.png"
+  adaptive_icon_background: "#1F1B4B"
+  adaptive_icon_foreground: "assets/branding/icon.png"
+  min_sdk_android: 26

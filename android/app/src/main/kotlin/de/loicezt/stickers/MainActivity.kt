@@ -1,8 +1,12 @@
 package de.loicezt.stickers
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.annotation.NonNull
 import androidx.annotation.RequiresApi
+import androidx.core.content.FileProvider
 import de.loicezt.stickers.video.CropAndScale
 import de.loicezt.stickers.video.OverlayAndEncode
 import de.loicezt.stickers.video.WebPConfig
@@ -20,6 +24,7 @@ import java.io.File
 
 class MainActivity : FlutterActivity() {
     private val METHOD_CHANNEL_NAME = "de.loicezt.stickers/methods"
+    private val UPDATE_CHANNEL_NAME = "de.loicezt.stickers/updater"
     private val TRIM_CHANNEL_NAME = "de.loicezt.stickers/progress_trim"
     private val ECODE_CHANNEL_NAME = "de.loicezt.stickers/progress_encode"
 
@@ -86,6 +91,75 @@ class MainActivity : FlutterActivity() {
                 "cancelTrim" -> {
                     cropAndScale.cancel()
                     result.success(null)
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            UPDATE_CHANNEL_NAME
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "canInstallPackages" -> {
+                    result.success(
+                        Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+                            packageManager.canRequestPackageInstalls()
+                    )
+                }
+
+                "openInstallSettings" -> {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:$packageName")
+                    )
+                    startActivity(intent)
+                    result.success(null)
+                }
+
+                "installApk" -> {
+                    val path = call.argument<String>("path")
+                    if (path.isNullOrBlank()) {
+                        result.error("INVALID_ARGUMENTS", "Missing APK path", null)
+                        return@setMethodCallHandler
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                        !packageManager.canRequestPackageInstalls()
+                    ) {
+                        result.error(
+                            "INSTALL_PERMISSION_REQUIRED",
+                            "Install unknown apps permission is required",
+                            null
+                        )
+                        return@setMethodCallHandler
+                    }
+                    val file = File(path)
+                    if (!file.exists()) {
+                        result.error("FILE_NOT_FOUND", "APK not found: $path", null)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val uri = FileProvider.getUriForFile(
+                            this,
+                            "$packageName.fileprovider",
+                            file
+                        )
+                        val intent = Intent(Intent.ACTION_VIEW).apply {
+                            setDataAndType(
+                                uri,
+                                "application/vnd.android.package-archive"
+                            )
+                            addFlags(
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            )
+                        }
+                        startActivity(intent)
+                        result.success(null)
+                    } catch (e: Exception) {
+                        result.error("INSTALL_FAILED", e.message, null)
+                    }
                 }
 
                 else -> result.notImplemented()

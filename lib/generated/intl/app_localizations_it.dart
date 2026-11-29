@@ -443,4 +443,91 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsappImportAnimated => 'WhatsApp animati';
+
+  @override
+  String get checkForUpdates => 'Controlla aggiornamenti';
+
+  @override
+  String get updateSource => 'Sorgente aggiornamenti';
+
+  @override
+  String get updateSourceHint => 'API GitHub Releases o manifest JSON';
+
+  @override
+  String get updateAvailable => 'Aggiornamento disponibile';
+
+  @override
+  String get upToDate => 'Hai già l\'ultima versione';
+
+  @override
+  String currentVersionLabel(String version) {
+    return 'Installata: $version';
+  }
+
+  @override
+  String latestVersionLabel(String version) {
+    return 'Ultima: $version';
+  }
+
+  @override
+  String get releaseNotes => 'Note di rilascio';
+
+  @override
+  String get downloadAndInstall => 'Scarica e installa';
+
+  @override
+  String get downloadingUpdate => 'Download dell\'aggiornamento...';
+
+  @override
+  String get verifyingUpdate => 'Verifica integrità...';
+
+  @override
+  String get updateChecking => 'Controllo aggiornamenti...';
+
+  @override
+  String get installUpdateTitle => 'Installa aggiornamento';
+
+  @override
+  String get installUpdateMessage =>
+      'L\'APK è stato verificato. Continuare con il programma di installazione?';
+
+  @override
+  String get installPermissionTitle => 'Permesso necessario';
+
+  @override
+  String get installPermissionMessage =>
+      'Consenti a StickerAtelier di installare app sconosciute, poi riprova.';
+
+  @override
+  String get openSettings => 'Apri impostazioni';
+
+  @override
+  String get updateError => 'Aggiornamento non riuscito';
+
+  @override
+  String get updateNoAsset =>
+      'Nessuna APK disponibile per questo dispositivo nell\'ultima release.';
+
+  @override
+  String get updateChecksumMissing =>
+      'La release non ha un checksum SHA-256. Installazione bloccata.';
+
+  @override
+  String get updateChecksumMismatch =>
+      'Il file scaricato non ha superato la verifica di integrità.';
+
+  @override
+  String get close => 'Chiudi';
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get retry => 'Riprova';
+
+  @override
+  String get updateManifestUrl => 'URL manifest aggiornamenti';
+
+  @override
+  String get updateDownloaded => 'Aggiornamento scaricato';
 }

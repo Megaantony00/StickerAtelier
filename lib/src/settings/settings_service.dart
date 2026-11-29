@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:stickers/src/updater/update_config.dart';
 
 /// A service that stores and retrieves user settings.
 ///
@@ -33,11 +34,16 @@ class SettingsService {
 
   Future<bool> googleFonts() async => _prefs.getBool("googleFonts") ?? false;
 
-  Future<String> defaultTitle() async => _prefs.getString("defaultPackName") ?? "New sticker pack";
+  Future<String> defaultTitle() async =>
+      _prefs.getString("defaultPackName") ?? "New sticker pack";
 
-  Future<String> defaultAuthor() async => _prefs.getString("defaultAuthor") ?? "auto-generated";
+  Future<String> defaultAuthor() async =>
+      _prefs.getString("defaultAuthor") ?? "auto-generated";
 
   Future<String> locale() async => _prefs.getString("locale") ?? _getLocale();
+
+  Future<String> updateManifestUrl() async =>
+      _prefs.getString("updateManifestUrl") ?? defaultUpdateManifestUrl;
 
   /// Gets the locale from the system settings if unset in config
   String _getLocale() {
@@ -66,6 +72,10 @@ class SettingsService {
 
   Future<void> updateLocale(String locale) async {
     _prefs.setString("locale", locale);
+  }
+
+  Future<void> updateUpdateManifestUrl(String url) async {
+    _prefs.setString("updateManifestUrl", url);
   }
 
   Future<void> updateGoogleFonts(bool googleFonts) async {

@@ -7,8 +7,10 @@ verificati sul tablet (statici, animati, tray mancante); provider verificato su
 WhatsApp con un pack demo statico e uno animato: aggiunta, preview animata,
 invio e consegna. Aggiunti import multi-selezione dalla cartella WhatsApp,
 normalizzazione automatica degli statici (512×512, ≤100 KB, tray 96×96) e
-blocco dell'editing dei pack animati; 7 test app. Prossimo passo: auto-updater
-interno e rifinitura UI.
+blocco dell'editing dei pack animati; auto-updater interno implementato con
+manifest configurabile, changelog cumulativo, verifica SHA-256 e conferma
+dell'utente; 15 test app. Prossimo passo: rifinitura UI/branding e test
+end-to-end dell'updater.
 
 ## 0. Decisioni bloccate
 
@@ -294,18 +296,15 @@ Verificato sul telefono (Android 15, app `de.loicezt.stickers` 1.3.0,
   conferma dell'utente (AGENTS.md §8).
 - `_input/` resta locale, gitignored, mai pubblicata.
 - Nessun dato personale in commit, log o prompt: sanitizzare prima.
-- Nessuna telemetria e nessun permesso INTERNET nell'app.
+- Nessuna telemetria. `INTERNET` è usato solo dall'updater, su azione
+  dell'utente, per manifest e download dell'APK.
 - GPL-3.0: mantenere attribuzioni e sorgente pubblico.
 
 ## 11. Prossimi passi
 
-1. Implementare l'auto-updater interno: manifest GitHub configurabile,
-   download, verifica hash, changelog cumulativo e conferma prima
-   dell'installazione. Richiede `INTERNET` nella release solo per il controllo
-   aggiornamenti.
-2. Rifinire UI e branding: icona, screenshot demo con "Demo Pack" e immagini
+1. Rifinire UI e branding: screenshot demo con "Demo Pack" e immagini
    orizzontali coerenti per il README.
-3. Ampliare i test: contratto del provider, regressioni UI e build CI release
-   con split per ABI.
-4. Preparare la chiave di firma release e la prima release GitHub, solo dopo
+2. Test end-to-end dell'updater con manifest locale e con una release GitHub
+   reale; contratto del provider e regressioni UI.
+3. Preparare la chiave di firma release e la prima release GitHub, solo dopo
    conferma esplicita dell'utente.

@@ -22,6 +22,7 @@ class SettingsController with ChangeNotifier {
   late String _defaultAuthor;
   late String _defaultTitle;
   late String _locale;
+  late String _updateManifestUrl;
   late bool _googleFonts;
 
   // Whether the user has agreed or not to use the google fonts service
@@ -32,6 +33,8 @@ class SettingsController with ChangeNotifier {
   String get defaultAuthor => _defaultAuthor;
 
   String get locale => _locale;
+
+  String get updateManifestUrl => _updateManifestUrl;
 
   // Allow Widgets to read the user's preferred ThemeMode.
   ThemeMode get themeMode => _themeMode;
@@ -73,6 +76,14 @@ class SettingsController with ChangeNotifier {
     await _settingsService.updateLocale(locale);
   }
 
+  Future<void> updateUpdateManifestUrl(String url) async {
+    final normalized = url.trim();
+    if (normalized == _updateManifestUrl) return;
+    _updateManifestUrl = normalized;
+    notifyListeners();
+    await _settingsService.updateUpdateManifestUrl(normalized);
+  }
+
   /// Load the user's settings from the SettingsService. It may load from a
   /// local database or the internet. The controller only knows it can load the
   /// settings from the service.
@@ -82,6 +93,7 @@ class SettingsController with ChangeNotifier {
     _defaultTitle = await _settingsService.defaultTitle();
     _defaultAuthor = await _settingsService.defaultAuthor();
     _locale = await _settingsService.locale();
+    _updateManifestUrl = await _settingsService.updateManifestUrl();
     _googleFonts = await _settingsService.googleFonts();
 
     notifyListeners();

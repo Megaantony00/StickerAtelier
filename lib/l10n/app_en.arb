@@ -142,5 +142,45 @@
   "importFromWhatsApp": "Import from WhatsApp",
   "whatsappImport": "WhatsApp import",
   "whatsappImportStatic": "WhatsApp static",
-  "whatsappImportAnimated": "WhatsApp animated"
+  "whatsappImportAnimated": "WhatsApp animated",
+  "checkForUpdates": "Check for updates",
+  "updateSource": "Update source",
+  "updateSourceHint": "GitHub Releases API or a JSON manifest",
+  "updateAvailable": "Update available",
+  "upToDate": "You're up to date",
+  "currentVersionLabel": "Installed: {version}",
+  "@currentVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "latestVersionLabel": "Latest: {version}",
+  "@latestVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseNotes": "Release notes",
+  "downloadAndInstall": "Download and install",
+  "downloadingUpdate": "Downloading update...",
+  "verifyingUpdate": "Verifying integrity...",
+  "updateChecking": "Checking for updates...",
+  "installUpdateTitle": "Install update",
+  "installUpdateMessage": "The APK was verified. Continue with the system installer?",
+  "installPermissionTitle": "Permission required",
+  "installPermissionMessage": "Allow StickerAtelier to install unknown apps, then try again.",
+  "openSettings": "Open settings",
+  "updateError": "Update failed",
+  "updateNoAsset": "No APK is available for this device in the latest release.",
+  "updateChecksumMissing": "The release has no SHA-256 checksum. Installation is blocked.",
+  "updateChecksumMismatch": "The downloaded file failed integrity verification.",
+  "close": "Close",
+  "save": "Save",
+  "retry": "Retry",
+  "updateManifestUrl": "Update manifest URL",
+  "updateDownloaded": "Update downloaded"
 }
