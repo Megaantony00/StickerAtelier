@@ -169,6 +169,17 @@ questo file e controllare le voci `da verificare`.
 - Regressione: importare `ADV-2` e verificare tray generato oppure errore
   azionabile.
 
+### Verifica WhatsApp su telefono — 2026-11-29
+
+- Pack demo generico `Demo Pack` (3 sticker statici, nomi non dell'utente)
+  importato sul telefono.
+- Aggiunto a WhatsApp tramite il provider dell'app; comparso nel pannello
+  sticker e verificato in “Gestisci”.
+- Sticker inviato e consegnato al contatto concordato.
+- La schermata biometrica è stata lasciata all'utente, senza tap o bypass.
+- Release 0.1.0 (versionCode 2001) reinstallata sul telefono; nessun permesso
+  di rete.
+
 ### Verifica integrazione tablet — 2026-11-29
 
 - Import da file picker sul tablet: `Sborrify.zip` (3 statici),

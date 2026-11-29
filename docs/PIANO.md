@@ -3,8 +3,9 @@
 Data: 2026-11-28
 Stato: Fase 0 completata (2026-11-29); `pack_core` include modelli, validazione,
 parser WebP e codec `.wastickers`/zip con 32 test; import/export integrati e
-verificati sul tablet (statici, animati, tray mancante); prossimo passo
-rifinitura UI/editor e test provider con WhatsApp.
+verificati sul tablet (statici, animati, tray mancante); provider verificato su
+WhatsApp con un pack demo e invio sticker; prossimo passo rifinitura UI/editor e
+nuovi test di regressione.
 
 ## 0. Decisioni bloccate
 

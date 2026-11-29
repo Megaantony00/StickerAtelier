@@ -15,10 +15,11 @@ Fase 0 completata: fork, rebrand, dipendenze vendorizzate, CI, build debug e
 release verdi, installazione e avvio sul tablet. `pack_core` ha modelli,
 validazione, probe WebP e codec `.wastickers`/ZIP con 32 test. Import/export
 integrati e verificati sul tablet con i pack reali, inclusa la generazione
-automatica del tray quando manca. Prossimo passo: rifinitura UI/editor e test
-del provider con WhatsApp. Il piano completo è in
-[`docs/PIANO.md`](docs/PIANO.md); i bug noti e le regressioni sono in
-[`BUGFIXES.md`](BUGFIXES.md).
+automatica del tray quando manca. Il provider è stato verificato anche su
+WhatsApp: un pack demo generico è stato aggiunto e uno sticker è stato inviato.
+Prossimo passo: rifinitura UI/editor e nuovi test di regressione. Il piano
+completo è in [`docs/PIANO.md`](docs/PIANO.md); i bug noti e le regressioni sono
+in [`BUGFIXES.md`](BUGFIXES.md).
 
 ## Struttura
 
