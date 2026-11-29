@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPackFile.
   ///
   /// In en, this message translates to:
-  /// **'Pack file (.zip, .wastickers)'**
+  /// **'Pack file (.zip, .wastickers, .enc)'**
   String get importPackFile;
 
   /// No description provided for @importWhatsAppStickers.
@@ -869,8 +869,20 @@ abstract class AppLocalizations {
   /// No description provided for @importWhatsAppStickersHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose 3 to 30 .webp stickers from the WhatsApp Stickers folder.'**
+  /// **'Choose .webp stickers or a .zip/.enc pack from the WhatsApp Stickers folder.'**
   String get importWhatsAppStickersHint;
+
+  /// No description provided for @importFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole folder'**
+  String get importFolder;
+
+  /// No description provided for @importFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import every WebP sticker in the selected folder.'**
+  String get importFolderHint;
 
   /// No description provided for @noValidStickers.
   ///

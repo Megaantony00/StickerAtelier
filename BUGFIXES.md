@@ -217,14 +217,44 @@ questo file e controllare le voci `da verificare`.
   12 frame, 1,2 s), aggiunto a WhatsApp, preview animata, sticker inviato e
   **Consegnato**. Verificato anche il pack statico `Demo Pack`.
 
-### Verifica automatica — 2026-11-29
+### BUG-017 - Pack WhatsApp `.zip`/`.enc` e cartelle non importabili
+
+- Stato: **verificato**
+- Sintomo: `STK_PK-20260416-WA0122.zip` mostrava “Impossibile importare il
+  pack”; i file `.enc` nella stessa cartella non erano selezionabili/importabili;
+  una cartella estratta (la prima voce di `WhatsApp Sticker Packs`) non poteva
+  essere scelta come pack completo.
+- Causa: l'import accettava solo il formato pack dell'app. Inoltre la cartella
+  temporanea dell'archivio veniva cancellata prima che la copia degli sticker
+  finisse (Future non awaited) e `mediaCacheDir` non veniva creata.
+- Correzione: `importAnyPack()` tenta il pack StickerAtelier e poi un archivio
+  ZIP; `importStickerArchive()` estrae i `.webp` e li importa con lo stesso
+  flusso WhatsApp (split automatico oltre 30). I `.enc` sono ZIP e passano dallo
+  stesso percorso; gli archivi selezionati dal picker WhatsApp ora usano
+  `importAnyPack`. Aggiunta l'opzione **Cartella intera** con SAF tree picker,
+  che elenca i `.webp` della cartella scelta. Corretti `await` e creazione della
+  cache.
+- File: `lib/src/data/whatsapp_stickers_importer.dart`,
+  `lib/src/data/whatsapp_picker.dart`, `lib/src/pages/sticker_packs_page.dart`,
+  `lib/src/app.dart`, `android/.../MainActivity.kt`, `lib/l10n/app_en.arb`,
+  `lib/l10n/app_it.arb`, `pubspec.yaml`.
+- Regressione: import reale sul telefono di `wa-pack.zip` (30 animati),
+  della cartella `STK_PK-20260416-WA0122` (30 animati) e dei `.enc`
+  `STK_PK-20260321-WA0071` (10 statici) e `STK_PK-20260321-WA0072`
+  (20 animati). Il prefisso temporaneo `sticker_<id>_` dei file copiati dal
+  picker viene rimosso dal titolo. Test unitari: archivio `.enc` sintetico e
+  split di 31 sticker in due pack.
+
+### Verifica automatica - 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 23 test verdi (parità ARB EN/IT, locale IT generata, import
-  statici, separazione statici/animati, file invalidi, dimensioni errate,
-  blocco editing animati con preview sola lettura, confronto versioni,
-  parsing manifest GitHub/custom/singola release, download, checksum errato, verifica
-  SHA-256 con server HTTP locale, classificazione errori WhatsApp, locale di sistema, lista release vuota e serializzazione sfondo testo).
+- `flutter test`: 26 test verdi (parità ARB EN/IT, locale IT generata, import
+  statici, separazione statici/animati, split oltre 30 sticker, archivio
+  `.enc`, suffisso localizzato degli archivi animati, file invalidi, dimensioni
+  errate, blocco editing animati con preview sola lettura, confronto versioni,
+  parsing manifest GitHub/custom/singola release, download, checksum errato,
+  verifica SHA-256 con server HTTP locale, classificazione errori WhatsApp,
+  locale di sistema, lista release vuota e serializzazione sfondo testo).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
 - `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.6 MB,
@@ -272,8 +302,14 @@ questo file e controllare le voci `da verificare`.
   testo sotto è stato ridotto alla sola riga sulla licenza GPL.
 - Editor: il pulsante "+" permette di partire dalla galleria oppure da uno
   sticker esistente del pack.
-- Libreria: modalità selezione multipla con "Seleziona tutto" ed eliminazione
-  batch.
+- Libreria: selezione multipla con pressione prolungata su un pack e
+  trascinamento sui pack successivi, "Seleziona tutto" ed eliminazione batch;
+  rimosso il pulsante di selezione dalla barra accanto alle impostazioni.
+  Verificato sul telefono: pressione prolungata + trascinamento seleziona 2
+  pack, il tap aggiunge/rimuove un pack e la X esce dalla selezione.
+- Import: `.zip`, `.wastickers` e `.enc` (i `.enc` della cartella WhatsApp sono
+  ZIP) più import di una cartella intera di `.webp`. Verificato sul telefono
+  con i pack reali della cartella WhatsApp.
 - Editor statico: colore di sfondo del testo, incluso "Nessuno sfondo".
 - Screenshot demo rigenerati con pack generici (stella, cuore, faccina), senza
   contenuti personali.

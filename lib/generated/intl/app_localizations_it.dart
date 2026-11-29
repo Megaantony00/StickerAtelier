@@ -400,14 +400,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get importOptions => 'Importa';
 
   @override
-  String get importPackFile => 'File pack (.zip, .wastickers)';
+  String get importPackFile => 'File pack (.zip, .wastickers, .enc)';
 
   @override
   String get importWhatsAppStickers => 'Sticker dalla cartella WhatsApp';
 
   @override
   String get importWhatsAppStickersHint =>
-      'Scegli da 3 a 30 sticker .webp dalla cartella WhatsApp Stickers.';
+      'Scegli sticker .webp o un pack .zip/.enc dalla cartella WhatsApp Stickers.';
+
+  @override
+  String get importFolder => 'Cartella intera';
+
+  @override
+  String get importFolderHint =>
+      'Importa tutti gli sticker WebP della cartella scelta.';
 
   @override
   String get noValidStickers => 'Nessuno sticker valido selezionato.';

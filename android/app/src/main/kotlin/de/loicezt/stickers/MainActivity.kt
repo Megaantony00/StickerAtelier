@@ -32,10 +32,12 @@ class MainActivity : FlutterActivity() {
     private val TRIM_CHANNEL_NAME = "de.loicezt.stickers/progress_trim"
     private val ECODE_CHANNEL_NAME = "de.loicezt.stickers/progress_encode"
     private val REQUEST_WHATSAPP_STICKERS = 304
+    private val REQUEST_WHATSAPP_STICKER_FOLDER = 305
 
     private lateinit var cropAndScale: CropAndScale
     private lateinit var overlayAndEncode: OverlayAndEncode
     private var pendingWhatsAppStickerResult: MethodChannel.Result? = null
+    private var pendingWhatsAppFolderResult: MethodChannel.Result? = null
     private val scope = CoroutineScope(
         Dispatchers.Main + SupervisorJob()
     )
@@ -207,6 +209,40 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                "pickStickerFolder" -> {
+                    if (pendingWhatsAppFolderResult != null) {
+                        result.error("ALREADY_ACTIVE", "Picker already open", null)
+                        return@setMethodCallHandler
+                    }
+                    pendingWhatsAppFolderResult = result
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+                        addFlags(
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                        )
+                        try {
+                            putExtra(
+                                DocumentsContract.EXTRA_INITIAL_URI,
+                                DocumentsContract.buildTreeDocumentUri(
+                                    "com.android.externalstorage.documents",
+                                    "primary:Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Sticker Packs"
+                                )
+                            )
+                        } catch (_: Exception) {
+                            // Fall back to the last DocumentsUI location.
+                        }
+                    }
+                    try {
+                        startActivityForResult(
+                            intent,
+                            REQUEST_WHATSAPP_STICKER_FOLDER
+                        )
+                    } catch (e: Exception) {
+                        pendingWhatsAppFolderResult = null
+                        result.error("PICKER_FAILED", e.message, null)
+                    }
+                }
+
                 else -> result.notImplemented()
             }
         }
@@ -278,6 +314,17 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_WHATSAPP_STICKER_FOLDER) {
+            val folderResult = pendingWhatsAppFolderResult ?: return
+            pendingWhatsAppFolderResult = null
+            val treeUri = data?.data
+            if (resultCode != Activity.RESULT_OK || treeUri == null) {
+                folderResult.success(null)
+                return
+            }
+            folderResult.success(copyStickerFolder(treeUri))
+            return
+        }
         if (requestCode != REQUEST_WHATSAPP_STICKERS) return
         val result = pendingWhatsAppStickerResult ?: return
         pendingWhatsAppStickerResult = null
@@ -298,6 +345,71 @@ class MainActivity : FlutterActivity() {
 
         val paths = uris.mapNotNull { copyUriToCache(it) }
         result.success(paths)
+    }
+
+    private fun copyStickerFolder(treeUri: Uri): Map<String, Any> {
+        val treeDocumentId = DocumentsContract.getTreeDocumentId(treeUri)
+        var folderName = "WhatsApp import"
+        try {
+            val documentUri = DocumentsContract.buildDocumentUriUsingTree(
+                treeUri,
+                treeDocumentId
+            )
+            contentResolver.query(
+                documentUri,
+                arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    folderName =
+                        cursor.getString(0)?.takeIf { it.isNotBlank() } ?: folderName
+                }
+            }
+        } catch (_: Exception) {
+            // Keep the fallback name.
+        }
+
+        val entries = mutableListOf<Pair<String, Uri>>()
+        try {
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
+                treeUri,
+                treeDocumentId
+            )
+            contentResolver.query(
+                childrenUri,
+                arrayOf(
+                    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                    DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    DocumentsContract.Document.COLUMN_MIME_TYPE
+                ),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                while (cursor.moveToNext()) {
+                    val documentId = cursor.getString(0) ?: continue
+                    val displayName = cursor.getString(1) ?: continue
+                    val mimeType = cursor.getString(2) ?: ""
+                    if (mimeType == DocumentsContract.Document.MIME_TYPE_DIR) continue
+                    if (!displayName.endsWith(".webp", ignoreCase = true)) continue
+                    entries.add(
+                        displayName to DocumentsContract.buildDocumentUriUsingTree(
+                            treeUri,
+                            documentId
+                        )
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            return mapOf("name" to folderName, "paths" to emptyList<String>())
+        }
+
+        val paths = entries
+            .sortedBy { it.first.lowercase() }
+            .mapNotNull { (_, uri) -> copyUriToCache(uri) }
+        return mapOf("name" to folderName, "paths" to paths)
     }
 
     private fun copyUriToCache(uri: Uri): String? {

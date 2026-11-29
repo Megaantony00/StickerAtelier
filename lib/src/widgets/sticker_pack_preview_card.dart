@@ -18,6 +18,10 @@ class StickerPackPreviewCard extends StatefulWidget {
   final bool selectionMode;
   final bool selected;
   final VoidCallback? onSelectionChanged;
+  final GestureLongPressStartCallback? onLongPressStart;
+  final GestureLongPressMoveUpdateCallback? onLongPressMoveUpdate;
+  final GestureLongPressEndCallback? onLongPressEnd;
+  final VoidCallback? onLongPressCancel;
 
   const StickerPackPreviewCard(
     this.pack,
@@ -26,6 +30,10 @@ class StickerPackPreviewCard extends StatefulWidget {
     this.selectionMode = false,
     this.selected = false,
     this.onSelectionChanged,
+    this.onLongPressStart,
+    this.onLongPressMoveUpdate,
+    this.onLongPressEnd,
+    this.onLongPressCancel,
   });
 
   @override
@@ -42,8 +50,9 @@ class _StickerPackPreviewCardState extends State<StickerPackPreviewCard> {
     );
     final content = _buildContent(context);
 
+    final Widget card;
     if (widget.selectionMode) {
-      return Padding(
+      card = Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Material(
           color: surface,
@@ -67,24 +76,33 @@ class _StickerPackPreviewCardState extends State<StickerPackPreviewCard> {
           ),
         ),
       );
+    } else {
+      card = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: OpenContainer(
+          closedColor: surface,
+          openColor: Theme.of(context).colorScheme.surface,
+          middleColor: surface,
+          closedShape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          closedBuilder: (context, action) => content,
+          openBuilder: (
+            BuildContext context,
+            void Function({Object? returnValue}) action,
+          ) =>
+              StickerPackPage(widget.pack, widget.deleteCallback),
+        ),
+      );
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: OpenContainer(
-        closedColor: surface,
-        openColor: Theme.of(context).colorScheme.surface,
-        middleColor: surface,
-        closedShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        closedBuilder: (context, action) => content,
-        openBuilder:
-            (
-              BuildContext context,
-              void Function({Object? returnValue}) action,
-            ) => StickerPackPage(widget.pack, widget.deleteCallback),
-      ),
+    if (widget.onLongPressStart == null) return card;
+    return GestureDetector(
+      onLongPressStart: widget.onLongPressStart,
+      onLongPressMoveUpdate: widget.onLongPressMoveUpdate,
+      onLongPressEnd: widget.onLongPressEnd,
+      onLongPressCancel: widget.onLongPressCancel,
+      child: card,
     );
   }
 

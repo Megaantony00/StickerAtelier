@@ -32,6 +32,7 @@ dependencies:
     path: packages/pack_core
   image: ^4.5.4
   crypto: ^3.0.6
+  archive: ^4.0.7
 
   # Custom packages vendorizzati in third_party/
   matrix_gesture_detector:

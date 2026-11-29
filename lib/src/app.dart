@@ -6,6 +6,7 @@ import 'package:share_handler/share_handler.dart';
 import 'package:stickers/generated/intl/app_localizations.dart';
 import 'package:stickers/src/data/load_store.dart';
 import 'package:stickers/src/data/sticker_pack.dart';
+import 'package:stickers/src/data/whatsapp_stickers_importer.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
 import 'package:stickers/src/globals.dart';
 import 'package:stickers/src/pages/crop_page.dart';
@@ -191,11 +192,14 @@ class StickersAppState extends State<StickersApp> {
   Future<void> _processMedia(SharedMedia media) async {
     if (media.attachments!.first!.path.toLowerCase().endsWith(".stickify") ||
         media.attachments!.first!.path.toLowerCase().endsWith(".zip") ||
+        media.attachments!.first!.path.toLowerCase().endsWith(".enc") ||
         media.attachments!.first!.path.toLowerCase().endsWith(".wastickers")) {
       try {
-        await importPack(File(media.attachments!.first!.path));
+        await importAnyPack(File(media.attachments!.first!.path));
         if (context.mounted) setState(() {});
-      } on Exception catch (_) {
+      } on Exception catch (error, stack) {
+        debugPrint('Import failed: $error');
+        debugPrintStack(stackTrace: stack);
         if (mounted) {
           showDialog(
               context: navigatorKey.currentState!.context,

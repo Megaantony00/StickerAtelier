@@ -8,9 +8,10 @@ Offline-first WhatsApp sticker pack studio for Android. GPLv3 fork of
 - GitHub-only distribution
 - No ads, no accounts, no telemetry
 - Static editor, import/export, import from the WhatsApp sticker folder
+- Import `.zip`, `.wastickers` and `.enc` packs, or a whole folder of WebP stickers
 - Import opens directly in the WhatsApp Sticker Packs folder
 - Start a new sticker from an existing one
-- Select and delete multiple packs from the library
+- Long-press a pack and drag to select and delete several packs
 - Background color for text layers in the static editor
 - Automatic static normalization: 512×512, ≤100 KB, 96×96 tray icon
 - Animated packs are read-only (pass-through, frames are never modified)

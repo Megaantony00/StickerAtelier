@@ -4,17 +4,22 @@
 
 - Added the internal updater with configurable GitHub Releases/JSON manifest,
   cumulative changelog, SHA-256 verification and confirmed installation.
-- Added multi-select import from the WhatsApp sticker folder, with static and
-  animated files split into separate packs.
+- Expanded import: app packs, `.zip`/`.wastickers`, the `.enc` pack files in the
+  WhatsApp folder and whole folders of WebP stickers. Packs with more than 30
+  stickers are split automatically.
+- Added multi-pack selection by long-pressing a pack and dragging over the
+  others, with select-all and batch delete.
 - Added automatic normalization of static stickers (512×512, ≤100 KB,
   aspect-ratio preserving, 96×96 tray).
+- Added text background colors and starting a new sticker from an existing one.
 - Animated packs are now read-only: frames are never edited or re-encoded.
 - Fixed WhatsApp rejection of animated packs caused by provider filenames
   longer than 128 characters.
-- Added Italian localization and system-language fallback to English.
+- Added Italian localization, system-language fallback to English and a System
+  option in the language picker.
 - Added the new StickerAtelier launcher and adaptive icon.
-- Added tests for the updater, localization, WhatsApp import and animated-pack
-  read-only behavior.
+- Added tests for the updater, localization, WhatsApp import, ZIP/`.enc`
+  archives and animated-pack read-only behavior.
 
 ## 0.1.0
 
