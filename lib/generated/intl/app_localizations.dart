@@ -1123,6 +1123,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select an existing sticker'**
   String get selectExistingSticker;
+
+  /// No description provided for @textBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get textBackground;
+
+  /// No description provided for @noBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'No background'**
+  String get noBackground;
+
+  /// No description provided for @selectPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Select packs'**
+  String get selectPacks;
+
+  /// No description provided for @selectedPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedPacks(int count);
+
+  /// No description provided for @deleteSelectedPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected packs?'**
+  String get deleteSelectedPacks;
+
+  /// No description provided for @deleteSelectedPacksMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes {count} packs from the app.'**
+  String deleteSelectedPacksMessage(int count);
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get selectAll;
+
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get clearSelection;
 }
 
 class _AppLocalizationsDelegate

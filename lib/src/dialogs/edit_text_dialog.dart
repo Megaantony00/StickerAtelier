@@ -58,115 +58,137 @@ class _TextEditingDialogState extends State<TextEditingDialog> {
   Widget build(BuildContext context) {
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-      child: LayoutBuilder(builder: (context, constraints) {
-        final isHorizontal = constraints.maxWidth > constraints.maxHeight;
-        final textField = Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(right: 3.0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(
-                    widget.controller.text,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      inherit: false,
-                      fontSize: widget.parent.text.fontSize *
-                          (FontsRegistry.sizeMultiplier(widget.parent.text.fontName) ?? 1),
-                      foreground: Paint()
-                        ..strokeJoin = StrokeJoin.round
-                        ..strokeCap = StrokeCap.round
-                        ..color = widget.parent.text.outlineColor
-                        ..style = PaintingStyle.stroke
-                        ..strokeWidth = widget.parent.text.outlineWidth,
-                      fontFamily: widget.parent.text.fontName,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isHorizontal = constraints.maxWidth > constraints.maxHeight;
+          final textField = Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: widget.parent.text.backgroundColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 3.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          widget.controller.text,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            inherit: false,
+                            fontSize:
+                                widget.parent.text.fontSize *
+                                (FontsRegistry.sizeMultiplier(
+                                      widget.parent.text.fontName,
+                                    ) ??
+                                    1),
+                            foreground: Paint()
+                              ..strokeJoin = StrokeJoin.round
+                              ..strokeCap = StrokeCap.round
+                              ..color = widget.parent.text.outlineColor
+                              ..style = PaintingStyle.stroke
+                              ..strokeWidth = widget.parent.text.outlineWidth,
+                            fontFamily: widget.parent.text.fontName,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ]),
+                  EditableText(
+                    autofocus: true,
+                    onChanged: (_) {
+                      setState(() {});
+                    },
+                    onEditingComplete: () {
+                      widget.disableEditing();
+                    },
+                    maxLines: null,
+                    cursorOpacityAnimates: true,
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                    controller: widget.controller,
+                    textAlign: TextAlign.center,
+                    focusNode: widget.focusNode,
+                    style: TextStyle(
+                      inherit: false,
+                      fontSize:
+                          widget.parent.text.fontSize *
+                          (FontsRegistry.sizeMultiplier(
+                                widget.parent.text.fontName,
+                              ) ??
+                              1),
+                      color: widget.parent.text.textColor,
+                      fontFamily: widget.parent.text.fontName,
+                    ),
+                    cursorColor: widget.parent.text.textColor,
+                    backgroundCursorColor: widget.parent.text.textColor,
+                  ),
+                ],
               ),
-              EditableText(
-                autofocus: true,
-                onChanged: (_) {
-                  setState(() {});
-                },
-                onEditingComplete: () {
-                  widget.disableEditing();
-                },
-                maxLines: null,
-                cursorOpacityAnimates: true,
-                scrollPhysics: const NeverScrollableScrollPhysics(),
-                controller: widget.controller,
-                textAlign: TextAlign.center,
-                focusNode: widget.focusNode,
-                style: TextStyle(
-                  inherit: false,
-                  fontSize: widget.parent.text.fontSize *
-                      (FontsRegistry.sizeMultiplier(widget.parent.text.fontName) ?? 1),
-                  color: widget.parent.text.textColor,
-                  fontFamily: widget.parent.text.fontName,
+            ),
+          );
+          final topActionBar = GestureDetector(
+            onTap: () => widget.disableEditing(),
+            behavior: HitTestBehavior.opaque,
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0, left: 12),
+                  child: IconButton(
+                    tooltip: AppLocalizations.of(context)!.delete,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      widget.onDelete?.call();
+                    },
+                    icon: Icon(Icons.delete),
+                    color: Colors.white,
+                  ),
                 ),
-                cursorColor: widget.parent.text.textColor,
-                backgroundCursorColor: widget.parent.text.textColor,
-              ),
-            ],
-          ),
-        );
-        final topActionBar = GestureDetector(
-          onTap: () => widget.disableEditing(),
-          behavior: HitTestBehavior.opaque,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, left: 12),
-                child: IconButton(
-                  tooltip: AppLocalizations.of(context)!.delete,
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    widget.onDelete?.call();
-                  },
-                  icon: Icon(Icons.delete),
-                  color: Colors.white,
-                ),
-              ),
-              Expanded(
-                child: IgnorePointer(
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 12, top: 8.0),
-                    child: Text(
-                      AppLocalizations.of(context)!.done,
-                      textAlign: TextAlign.end,
-                      style: TextStyle(
-                        fontSize: MediaQuery.of(context).textScaler.scale(18),
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                Expanded(
+                  child: IgnorePointer(
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 12, top: 8.0),
+                      child: Text(
+                        AppLocalizations.of(context)!.done,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: MediaQuery.of(context).textScaler.scale(18),
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-        final fontSelector = SizedBox(
-          height: MediaQuery.of(context).textScaler.scale(15) + 24,
-          child: PageView.builder(
-            itemCount: FontsRegistry.fontCount + 1,
-            onPageChanged: (page) {
-              HapticFeedback.lightImpact();
-              setState(() {});
-              this.page = min(page, FontsRegistry.fontCount - 1);
-              widget.parent.text.fontName = FontsRegistry.at(this.page).family;
-            },
-            pageSnapping: false,
-            controller: _pageController,
-            itemBuilder: (context, i) {
-              if (i == FontsRegistry.fontCount) {
-                return TextButton(
+              ],
+            ),
+          );
+          final fontSelector = SizedBox(
+            height: MediaQuery.of(context).textScaler.scale(15) + 24,
+            child: PageView.builder(
+              itemCount: FontsRegistry.fontCount + 1,
+              onPageChanged: (page) {
+                HapticFeedback.lightImpact();
+                setState(() {});
+                this.page = min(page, FontsRegistry.fontCount - 1);
+                widget.parent.text.fontName = FontsRegistry.at(
+                  this.page,
+                ).family;
+              },
+              pageSnapping: false,
+              controller: _pageController,
+              itemBuilder: (context, i) {
+                if (i == FontsRegistry.fontCount) {
+                  return TextButton(
                     onPressed: () async {
-                      final answer = settingsController.googleFonts ||
+                      final answer =
+                          settingsController.googleFonts ||
                           await showDialog(
                             context: context,
                             builder: (_) => GoogleFontsConfirmationDialog(),
@@ -175,302 +197,391 @@ class _TextEditingDialogState extends State<TextEditingDialog> {
                       if (answer != true) return;
                       Navigator.of(context)
                           .push(
-                        MaterialPageRoute(
-                          builder: (_) => FontsSearchPage(),
-                        ),
-                      )
+                            MaterialPageRoute(
+                              builder: (_) => FontsSearchPage(),
+                            ),
+                          )
                           .then((_) {
-                        _pageController.animateToPage(
-                          FontsRegistry.fontCount - 1,
-                          duration: Duration(milliseconds: 300),
-                          curve: Curves.ease,
-                        );
-                      });
+                            _pageController.animateToPage(
+                              FontsRegistry.fontCount - 1,
+                              duration: Duration(milliseconds: 300),
+                              curve: Curves.ease,
+                            );
+                          });
                     },
-                    child: Text(AppLocalizations.of(context)!.moreFonts));
-              }
-              return GestureDetector(
-                onTap: () {
-                  _pageController.animateToPage(
-                    i,
-                    duration: Duration(milliseconds: 150),
-                    curve: Curves.easeInOutQuad,
+                    child: Text(AppLocalizations.of(context)!.moreFonts),
                   );
-                },
-                child: FontPreview(
-                  FontsRegistry.at(i),
-                  active: page == i,
-                ),
-              );
-            },
-          ),
-        );
-        final actions = Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            LabeledIconButton(
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-                child: Text(
-                  "A",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    fontFamily: "Lobster",
-                    color: Colors.white,
+                }
+                return GestureDetector(
+                  onTap: () {
+                    _pageController.animateToPage(
+                      i,
+                      duration: Duration(milliseconds: 150),
+                      curve: Curves.easeInOutQuad,
+                    );
+                  },
+                  child: FontPreview(FontsRegistry.at(i), active: page == i),
+                );
+              },
+            ),
+          );
+          final actions = Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              LabeledIconButton(
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                  child: Text(
+                    "A",
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      fontFamily: "Lobster",
+                      color: Colors.white,
+                    ),
                   ),
                 ),
-              ),
-              AppLocalizations.of(context)!.font,
-              active: _currentTool == 0,
-              onTap: () {
-                _setTool(0);
-              },
-            ),
-            LabeledIconButton(
-              Padding(
-                padding: const EdgeInsets.all(3.0),
-                child: Icon(Icons.format_size, color: Colors.white),
-              ),
-              AppLocalizations.of(context)!.fontSize,
-              active: _currentTool == 1,
-              onTap: () {
-                _setTool(1);
-              },
-            ),
-            LabeledIconButton(
-              Padding(
-                padding: const EdgeInsets.all(3.0),
-                child: Icon(Icons.palette, color: Colors.white),
-              ),
-              AppLocalizations.of(context)!.color,
-              active: _currentTool == 2,
-              onTap: () {
-                _setTool(2);
-              },
-            ),
-            LabeledIconButton(
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-                child: Stack(
-                  children: [
-                    Text(
-                      "A",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        foreground: Paint()
-                          ..style = PaintingStyle.stroke
-                          ..strokeWidth = 3
-                          ..color = Colors.white
-                          ..strokeCap = StrokeCap.round
-                          ..strokeJoin = StrokeJoin.round,
-                      ),
-                    ),
-                    Text(
-                      "A",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              AppLocalizations.of(context)!.outline,
-              active: _currentTool == 3,
-              onTap: () {
-                _setTool(3);
-              },
-            ),
-          ],
-        );
-        final fontSizeSlider = Slider(
-          thumbColor: Colors.white,
-          activeColor: Colors.white,
-          min: 10,
-          max: 120,
-          value: widget.parent.text.fontSize,
-          onChanged: (newSize) {
-            if (newSize == 10 || newSize == 120) {
-              HapticFeedback.lightImpact();
-            }
-            setState(() {
-              widget.parent.text.fontSize = newSize;
-            });
-          },
-        );
-        final outlineWidthSlider = Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 4, 0),
-              child: Row(
-                children: [
-                  widget.parent.text.outlineColor == Colors.transparent
-                      ? FilledButton(
-                          onPressed: () {},
-                          child: Text(AppLocalizations.of(context)!.off),
-                        )
-                      : FilledButton.tonal(
-                          onPressed: () {
-                            setState(() {
-                              // Intentionally bypassing _setOutlineColor
-                              widget.parent.text.outlineColor = Colors.transparent;
-                            });
-                          },
-                          child: Text(AppLocalizations.of(context)!.off),
-                        ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Slider(
-                thumbColor: Colors.white,
-                activeColor: Colors.white,
-                min: 0,
-                max: 50,
-                value: widget.parent.text.outlineWidth,
-                onChanged: (newWidth) {
-                  if (newWidth == 0 || newWidth == 10) {
-                    HapticFeedback.lightImpact();
-                  }
-                  setState(() {
-                    widget.parent.text.outlineWidth = newWidth;
-                  });
+                AppLocalizations.of(context)!.font,
+                active: _currentTool == 0,
+                onTap: () {
+                  _setTool(0);
                 },
               ),
-            ),
-          ],
-        );
-        final textColorPicker = Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: LayoutBuilder(builder: (context, constraints) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: colors
-                      .getRange(0, (colors.length / 2).floor())
-                      .map((c) => ColorButton(
-                            c,
-                            size: constraints.maxWidth / 10 - 4,
-                            onTap: () => _setTextColor(c),
-                            active: c == widget.parent.text.textColor,
-                          ))
-                      .toList(),
+              LabeledIconButton(
+                Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Icon(Icons.format_size, color: Colors.white),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: colors
-                      .getRange((colors.length / 2).floor() + 1, colors.length)
-                      .map((c) => ColorButton(
-                            size: constraints.maxWidth / 10 - 4,
-                            c,
-                            onTap: () => _setTextColor(c),
-                            active: c == widget.parent.text.textColor,
-                          ))
-                      .toList(),
+                AppLocalizations.of(context)!.fontSize,
+                active: _currentTool == 1,
+                onTap: () {
+                  _setTool(1);
+                },
+              ),
+              LabeledIconButton(
+                Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Icon(Icons.palette, color: Colors.white),
                 ),
-              ],
-            );
-          }),
-        );
-        final outlineColorPicker = Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: LayoutBuilder(builder: (context, constraints) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: colors
-                      .getRange(0, (colors.length / 2).floor())
-                      .map((c) => ColorButton(
-                            c,
-                            size: constraints.maxWidth / 10 - 4,
-                            onTap: () => _setOutlineColor(c),
-                            active: c == widget.parent.text.outlineColor,
-                          ))
-                      .toList(),
+                AppLocalizations.of(context)!.color,
+                active: _currentTool == 2,
+                onTap: () {
+                  _setTool(2);
+                },
+              ),
+              LabeledIconButton(
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                  child: Stack(
+                    children: [
+                      Text(
+                        "A",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          foreground: Paint()
+                            ..style = PaintingStyle.stroke
+                            ..strokeWidth = 3
+                            ..color = Colors.white
+                            ..strokeCap = StrokeCap.round
+                            ..strokeJoin = StrokeJoin.round,
+                        ),
+                      ),
+                      Text(
+                        "A",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: colors
-                      .getRange((colors.length / 2).floor() + 1, colors.length)
-                      .map((c) => ColorButton(
-                            size: constraints.maxWidth / 10 - 4,
-                            c,
-                            onTap: () => _setOutlineColor(c),
-                            active: c == widget.parent.text.outlineColor,
-                          ))
-                      .toList(),
+                AppLocalizations.of(context)!.outline,
+                active: _currentTool == 3,
+                onTap: () {
+                  _setTool(3);
+                },
+              ),
+              LabeledIconButton(
+                Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Icon(Icons.format_color_fill, color: Colors.white),
                 ),
-              ],
-            );
-          }),
-        );
-
-        final outlineConfigurator = Column(
-          children: [outlineColorPicker, outlineWidthSlider],
-        );
-
-        _tools = [fontSelector, fontSizeSlider, textColorPicker, outlineConfigurator];
-
-        final toolbar = Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Column(
+                AppLocalizations.of(context)!.textBackground,
+                active: _currentTool == 4,
+                onTap: () {
+                  _setTool(4);
+                },
+              ),
+            ],
+          );
+          final fontSizeSlider = Slider(
+            thumbColor: Colors.white,
+            activeColor: Colors.white,
+            min: 10,
+            max: 120,
+            value: widget.parent.text.fontSize,
+            onChanged: (newSize) {
+              if (newSize == 10 || newSize == 120) {
+                HapticFeedback.lightImpact();
+              }
+              setState(() {
+                widget.parent.text.fontSize = newSize;
+              });
+            },
+          );
+          final outlineWidthSlider = Row(
             children: [
-              ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 512),
-                child: Column(
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 4, 0),
+                child: Row(
                   children: [
-                    AnimatedSwitcher(
-                        duration: Duration(milliseconds: 150), child: _tools[_currentTool]),
-                    actions,
+                    widget.parent.text.outlineColor == Colors.transparent
+                        ? FilledButton(
+                            onPressed: () {},
+                            child: Text(AppLocalizations.of(context)!.off),
+                          )
+                        : FilledButton.tonal(
+                            onPressed: () {
+                              setState(() {
+                                // Intentionally bypassing _setOutlineColor
+                                widget.parent.text.outlineColor =
+                                    Colors.transparent;
+                              });
+                            },
+                            child: Text(AppLocalizations.of(context)!.off),
+                          ),
                   ],
+                ),
+              ),
+              Expanded(
+                child: Slider(
+                  thumbColor: Colors.white,
+                  activeColor: Colors.white,
+                  min: 0,
+                  max: 50,
+                  value: widget.parent.text.outlineWidth,
+                  onChanged: (newWidth) {
+                    if (newWidth == 0 || newWidth == 10) {
+                      HapticFeedback.lightImpact();
+                    }
+                    setState(() {
+                      widget.parent.text.outlineWidth = newWidth;
+                    });
+                  },
                 ),
               ),
             ],
-          ),
-        );
-
-        return isHorizontal
-            ? SizedBox(
-                child: Row(
+          );
+          final textColorPicker = Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: textField),
-                    Expanded(
-                        child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          topActionBar,
-                          toolbar,
-                        ],
-                      ),
-                    ))
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: colors
+                          .getRange(0, (colors.length / 2).floor())
+                          .map(
+                            (c) => ColorButton(
+                              c,
+                              size: constraints.maxWidth / 10 - 4,
+                              onTap: () => _setTextColor(c),
+                              active: c == widget.parent.text.textColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: colors
+                          .getRange(
+                            (colors.length / 2).floor() + 1,
+                            colors.length,
+                          )
+                          .map(
+                            (c) => ColorButton(
+                              size: constraints.maxWidth / 10 - 4,
+                              c,
+                              onTap: () => _setTextColor(c),
+                              active: c == widget.parent.text.textColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
                   ],
+                );
+              },
+            ),
+          );
+          final outlineColorPicker = Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: colors
+                          .getRange(0, (colors.length / 2).floor())
+                          .map(
+                            (c) => ColorButton(
+                              c,
+                              size: constraints.maxWidth / 10 - 4,
+                              onTap: () => _setOutlineColor(c),
+                              active: c == widget.parent.text.outlineColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: colors
+                          .getRange(
+                            (colors.length / 2).floor() + 1,
+                            colors.length,
+                          )
+                          .map(
+                            (c) => ColorButton(
+                              size: constraints.maxWidth / 10 - 4,
+                              c,
+                              onTap: () => _setOutlineColor(c),
+                              active: c == widget.parent.text.outlineColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                );
+              },
+            ),
+          );
+
+          final outlineConfigurator = Column(
+            children: [outlineColorPicker, outlineWidthSlider],
+          );
+
+          final backgroundColors = colors
+              .where((color) => color != Colors.transparent)
+              .toList();
+          final backgroundColorPicker = Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final split = (backgroundColors.length / 2).ceil();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          widget.parent.text.backgroundColor =
+                              Colors.transparent;
+                        });
+                      },
+                      child: Text(
+                        AppLocalizations.of(context)!.noBackground,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: backgroundColors
+                          .take(split)
+                          .map(
+                            (c) => ColorButton(
+                              c,
+                              size: constraints.maxWidth / 10 - 4,
+                              onTap: () => _setBackgroundColor(c),
+                              active: c == widget.parent.text.backgroundColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: backgroundColors
+                          .skip(split)
+                          .map(
+                            (c) => ColorButton(
+                              c,
+                              size: constraints.maxWidth / 10 - 4,
+                              onTap: () => _setBackgroundColor(c),
+                              active: c == widget.parent.text.backgroundColor,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                );
+              },
+            ),
+          );
+
+          _tools = [
+            fontSelector,
+            fontSizeSlider,
+            textColorPicker,
+            outlineConfigurator,
+            backgroundColorPicker,
+          ];
+
+          final toolbar = Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 512),
+                  child: Column(
+                    children: [
+                      AnimatedSwitcher(
+                        duration: Duration(milliseconds: 150),
+                        child: _tools[_currentTool],
+                      ),
+                      actions,
+                    ],
+                  ),
                 ),
-              )
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  topActionBar,
-                  Expanded(
+              ],
+            ),
+          );
+
+          return isHorizontal
+              ? SizedBox(
+                  child: Row(
+                    children: [
+                      Expanded(child: textField),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(children: [topActionBar, toolbar]),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    topActionBar,
+                    Expanded(
                       child: SingleChildScrollView(
-                    reverse: true,
-                    child: textField,
-                  )),
-                  toolbar,
-                  SizedBox(
-                    height: 16,
-                  )
-                ],
-              );
-      }),
+                        reverse: true,
+                        child: textField,
+                      ),
+                    ),
+                    toolbar,
+                    SizedBox(height: 16),
+                  ],
+                );
+        },
+      ),
     );
   }
 
@@ -480,12 +591,21 @@ class _TextEditingDialogState extends State<TextEditingDialog> {
     _currentTool = tool;
   }
 
+  void _setBackgroundColor(Color color) {
+    setState(() {
+      widget.parent.text.backgroundColor = color;
+    });
+  }
+
   void _setTextColor(Color color) async {
     if (color == Colors.transparent) {
       _pickedColor = await showDialog(
-          context: context,
-          builder: (context) => EyedropperDialog(
-              widget.rbKey.currentContext!.findRenderObject() as RenderRepaintBoundary));
+        context: context,
+        builder: (context) => EyedropperDialog(
+          widget.rbKey.currentContext!.findRenderObject()
+              as RenderRepaintBoundary,
+        ),
+      );
       color = _pickedColor!;
     }
     setState(() {
@@ -496,9 +616,12 @@ class _TextEditingDialogState extends State<TextEditingDialog> {
   void _setOutlineColor(Color color) async {
     if (color == Colors.transparent) {
       _pickedColor = await showDialog(
-          context: context,
-          builder: (context) => EyedropperDialog(
-              widget.rbKey.currentContext!.findRenderObject() as RenderRepaintBoundary));
+        context: context,
+        builder: (context) => EyedropperDialog(
+          widget.rbKey.currentContext!.findRenderObject()
+              as RenderRepaintBoundary,
+        ),
+      );
       color = _pickedColor!;
     }
     setState(() {
@@ -514,45 +637,52 @@ class LabeledIconButton extends StatelessWidget {
 
   final GestureDoubleTapCallback? onTap;
 
-  const LabeledIconButton(this.icon, this.label, {super.key, this.active = false, this.onTap});
+  const LabeledIconButton(
+    this.icon,
+    this.label, {
+    super.key,
+    this.active = false,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Padding(
-          padding: const EdgeInsets.all(4.0).copyWith(bottom: 0, top: 8),
-          child: AnimatedContainer(
-            duration: Duration(milliseconds: 200),
-            transform: Matrix4.identity() * (active ? 1.1 : 1.0),
-            transformAlignment: Alignment.center,
-            curve: Curves.ease,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedContainer(
-                    duration: Duration(milliseconds: 200),
-                    transform: Matrix4.identity() * (active ? 1.2 : 1.0),
-                    transformAlignment: Alignment.center,
-                    curve: Curves.ease,
-                    padding: EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      color: active ? Theme.of(context).colorScheme.primary.withAlpha(100) : null,
-                    ),
-                    child: icon),
-                Padding(
-                  padding: const EdgeInsets.all(8.0).copyWith(bottom: 0),
-                  child: Text(
-                    label,
-                    style: TextStyle(color: Colors.white),
-                  ),
-                )
-              ],
-            ),
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: const EdgeInsets.all(4.0).copyWith(bottom: 0, top: 8),
+        child: AnimatedContainer(
+          duration: Duration(milliseconds: 200),
+          transform: Matrix4.identity() * (active ? 1.1 : 1.0),
+          transformAlignment: Alignment.center,
+          curve: Curves.ease,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: Duration(milliseconds: 200),
+                transform: Matrix4.identity() * (active ? 1.2 : 1.0),
+                transformAlignment: Alignment.center,
+                curve: Curves.ease,
+                padding: EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: active
+                      ? Theme.of(context).colorScheme.primary.withAlpha(100)
+                      : null,
+                ),
+                child: icon,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0).copyWith(bottom: 0),
+                child: Text(label, style: TextStyle(color: Colors.white)),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 

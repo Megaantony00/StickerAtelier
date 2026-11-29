@@ -220,15 +220,15 @@ questo file e controllare le voci `da verificare`.
 ### Verifica automatica — 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 22 test verdi (parità ARB EN/IT, locale IT generata, import
+- `flutter test`: 23 test verdi (parità ARB EN/IT, locale IT generata, import
   statici, separazione statici/animati, file invalidi, dimensioni errate,
   blocco editing animati con preview sola lettura, confronto versioni,
   parsing manifest GitHub/custom/singola release, download, checksum errato, verifica
-  SHA-256 con server HTTP locale, classificazione errori WhatsApp, locale di sistema e lista release vuota).
+  SHA-256 con server HTTP locale, classificazione errori WhatsApp, locale di sistema, lista release vuota e serializzazione sfondo testo).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
-- `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.5 MB,
-  arm64-v8a 22.5 MB, x86_64 24.0 MB. La release include `INTERNET` e
+- `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.6 MB,
+  arm64-v8a 22.5 MB, x86_64 24.1 MB. La release include `INTERNET` e
   `REQUEST_INSTALL_PACKAGES` per l'updater, non include
   `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`, `versionCode=2002` (split: 2002+offset ABI).
 - Non ancora verificati su dispositivo: blocco editing animati, import da
@@ -270,8 +270,11 @@ questo file e controllare le voci `da verificare`.
   verde.
 - GitHub in Impostazioni: il link punta a `Megaantony00/StickerAtelier`; il
   testo sotto è stato ridotto alla sola riga sulla licenza GPL.
-- Editor: il pulsante “+” permette di partire dalla galleria oppure da uno
+- Editor: il pulsante "+" permette di partire dalla galleria oppure da uno
   sticker esistente del pack.
+- Libreria: modalità selezione multipla con "Seleziona tutto" ed eliminazione
+  batch.
+- Editor statico: colore di sfondo del testo, incluso "Nessuno sfondo".
 - Screenshot demo rigenerati con pack generici (stella, cuore, faccina), senza
   contenuti personali.
 
@@ -304,8 +307,8 @@ questo file e controllare le voci `da verificare`.
 - Toolchain: Flutter 3.38.10, Dart 3.10.9, Gradle 8.14, AGP 8.13.0,
   Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
 - `flutter build apk --debug`: **ok**.
-- `flutter build apk --release --split-per-abi`: **ok**; armeabi-v7a 20.5 MB,
-  arm64-v8a 22.5 MB, x86_64 24.0 MB.
+- `flutter build apk --release --split-per-abi`: **ok**; armeabi-v7a 20.6 MB,
+  arm64-v8a 22.5 MB, x86_64 24.1 MB.
 - Release: `minSdk=26`, `targetSdk=36`, `INTERNET` e
   `REQUEST_INSTALL_PACKAGES` per l'updater, nessun `ACCESS_NETWORK_STATE`,
   provider `dev.stickeratelier.app.stickercontentprovider`.

@@ -45,7 +45,15 @@
     "whatsappProviderUnavailable",
     "fromGallery",
     "startFromExisting",
-    "selectExistingSticker"
+    "selectExistingSticker",
+    "textBackground",
+    "noBackground",
+    "selectPacks",
+    "selectedPacks",
+    "deleteSelectedPacks",
+    "deleteSelectedPacksMessage",
+    "selectAll",
+    "clearSelection"
   ],
 
   "fr": [
@@ -94,7 +102,15 @@
     "whatsappProviderUnavailable",
     "fromGallery",
     "startFromExisting",
-    "selectExistingSticker"
+    "selectExistingSticker",
+    "textBackground",
+    "noBackground",
+    "selectPacks",
+    "selectedPacks",
+    "deleteSelectedPacks",
+    "deleteSelectedPacksMessage",
+    "selectAll",
+    "clearSelection"
   ],
 
   "ru": [
@@ -143,6 +159,14 @@
     "whatsappProviderUnavailable",
     "fromGallery",
     "startFromExisting",
-    "selectExistingSticker"
+    "selectExistingSticker",
+    "textBackground",
+    "noBackground",
+    "selectPacks",
+    "selectedPacks",
+    "deleteSelectedPacks",
+    "deleteSelectedPacksMessage",
+    "selectAll",
+    "clearSelection"
   ]
 }

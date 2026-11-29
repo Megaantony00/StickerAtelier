@@ -8,6 +8,7 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.graphics.RectF
 import android.os.Build
 import android.text.Layout
 import android.text.StaticLayout
@@ -27,6 +28,7 @@ import com.fluttercandies.image_editor.option.draw.DrawOption
 import java.io.ByteArrayOutputStream
 import java.io.FileOutputStream
 import java.io.OutputStream
+import kotlin.math.max
 
 class ImageHandler(private var bitmap: Bitmap) {
     fun handle(options: List<Option>) {
@@ -167,6 +169,27 @@ class ImageHandler(private var bitmap: Bitmap) {
         val transform = Matrix(text.transform)
         transform.preTranslate(0f, y)
         canvas.setMatrix(transform)
+
+        if (text.background != 0 && text.text.isNotEmpty()) {
+            var maxLineWidth = 0f
+            for (i in 0 until fillLayout.lineCount) {
+                maxLineWidth = max(maxLineWidth, fillLayout.getLineWidth(i))
+            }
+            val padding = text.fontSize * 0.18f
+            val left = (canvas.width - maxLineWidth) / 2f - padding
+            val right = (canvas.width + maxLineWidth) / 2f + padding
+            val top = -padding
+            val bottom = fillLayout.height + padding
+            val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+            backgroundPaint.color = text.background
+            backgroundPaint.style = Paint.Style.FILL
+            canvas.drawRoundRect(
+                RectF(left, top, right, bottom),
+                padding,
+                padding,
+                backgroundPaint
+            )
+        }
 
         strokeLayout.draw(canvas)
         fillLayout.draw(canvas)

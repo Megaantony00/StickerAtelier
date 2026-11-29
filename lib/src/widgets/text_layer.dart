@@ -15,12 +15,7 @@ class TextLayer extends StatefulWidget implements EditorLayer {
 
   final GlobalKey rbKey;
 
-  TextLayer(
-    this.text, {
-    super.key,
-    this.onDelete,
-    required this.rbKey,
-  });
+  TextLayer(this.text, {super.key, this.onDelete, required this.rbKey});
 
   @override
   State<TextLayer> createState() {
@@ -81,34 +76,47 @@ class TextLayerState extends State<TextLayer> with TickerProviderStateMixin {
         children: [
           GestureDetector(
             onTap: enableEditing,
-            child: Stack(
-              children: [
-                Text(
-                  widget.text.text,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    inherit: false,
-                    fontSize: widget.text.fontSize * (FontsRegistry.sizeMultiplier(widget.text.fontName) ?? 1),
-                    foreground: Paint()
-                      ..strokeJoin = StrokeJoin.round
-                      ..strokeCap = StrokeCap.round
-                      ..color = widget.text.outlineColor
-                      ..style = PaintingStyle.stroke
-                      ..strokeWidth = widget.text.outlineWidth,
-                    fontFamily: widget.text.fontName,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: widget.text.backgroundColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Stack(
+                children: [
+                  Text(
+                    widget.text.text,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      inherit: false,
+                      fontSize:
+                          widget.text.fontSize *
+                          (FontsRegistry.sizeMultiplier(widget.text.fontName) ??
+                              1),
+                      foreground: Paint()
+                        ..strokeJoin = StrokeJoin.round
+                        ..strokeCap = StrokeCap.round
+                        ..color = widget.text.outlineColor
+                        ..style = PaintingStyle.stroke
+                        ..strokeWidth = widget.text.outlineWidth,
+                      fontFamily: widget.text.fontName,
+                    ),
                   ),
-                ),
-                Text(
-                  _controller.text,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    inherit: false,
-                    fontSize: widget.text.fontSize * (FontsRegistry.sizeMultiplier(widget.text.fontName) ?? 1),
-                    color: widget.text.textColor,
-                    fontFamily: widget.text.fontName,
+                  Text(
+                    _controller.text,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      inherit: false,
+                      fontSize:
+                          widget.text.fontSize *
+                          (FontsRegistry.sizeMultiplier(widget.text.fontName) ??
+                              1),
+                      color: widget.text.textColor,
+                      fontFamily: widget.text.fontName,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -122,7 +130,9 @@ class TextLayerState extends State<TextLayer> with TickerProviderStateMixin {
   }
 
   void disableEditing() {
-    Navigator.of(context).popUntil((route) => route.settings.name == EditPage.routeName);
+    Navigator.of(
+      context,
+    ).popUntil((route) => route.settings.name == EditPage.routeName);
   }
 }
 
@@ -134,31 +144,44 @@ class FontPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double paddingDiff = MediaQuery.of(context).textScaler.scale(max(15 * (font.sizeMultiplier - 1), 0)) / 2;
+    final double paddingDiff =
+        MediaQuery.of(
+          context,
+        ).textScaler.scale(max(15 * (font.sizeMultiplier - 1), 0)) /
+        2;
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.fromLTRB(12, 8 - paddingDiff, 12, 8 - paddingDiff),
+          padding: EdgeInsets.fromLTRB(
+            12,
+            8 - paddingDiff,
+            12,
+            8 - paddingDiff,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: active
                 ? (Theme.of(context).brightness == Brightness.light
-                    ? Theme.of(context).colorScheme.primary.withAlpha(100)
-                    : Theme.of(context).colorScheme.primary.withAlpha(50))
+                      ? Theme.of(context).colorScheme.primary.withAlpha(100)
+                      : Theme.of(context).colorScheme.primary.withAlpha(50))
                 : Colors.transparent,
           ),
           child: Baseline(
-              baseline: MediaQuery.of(context).textScaler.scale(15),
-              baselineType: TextBaseline.alphabetic,
-              child: Text(
-                font.display ?? font.family,
-                overflow: TextOverflow.fade,
-                softWrap: false,
-                style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: font.family,
-                    fontSize: MediaQuery.of(context).textScaler.scale(15 * font.sizeMultiplier)),
-              )),
+            baseline: MediaQuery.of(context).textScaler.scale(15),
+            baselineType: TextBaseline.alphabetic,
+            child: Text(
+              font.display ?? font.family,
+              overflow: TextOverflow.fade,
+              softWrap: false,
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: font.family,
+                fontSize: MediaQuery.of(
+                  context,
+                ).textScaler.scale(15 * font.sizeMultiplier),
+              ),
+            ),
+          ),
         ),
       ],
     );

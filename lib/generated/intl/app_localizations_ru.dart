@@ -541,4 +541,32 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectExistingSticker => 'Select an existing sticker';
+
+  @override
+  String get textBackground => 'Background';
+
+  @override
+  String get noBackground => 'No background';
+
+  @override
+  String get selectPacks => 'Select packs';
+
+  @override
+  String selectedPacks(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get deleteSelectedPacks => 'Delete selected packs?';
+
+  @override
+  String deleteSelectedPacksMessage(int count) {
+    return 'This removes $count packs from the app.';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get clearSelection => 'Clear selection';
 }

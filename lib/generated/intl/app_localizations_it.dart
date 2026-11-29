@@ -547,4 +547,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get selectExistingSticker => 'Seleziona uno sticker esistente';
+
+  @override
+  String get textBackground => 'Sfondo';
+
+  @override
+  String get noBackground => 'Nessuno sfondo';
+
+  @override
+  String get selectPacks => 'Seleziona pack';
+
+  @override
+  String selectedPacks(int count) {
+    return '$count selezionati';
+  }
+
+  @override
+  String get deleteSelectedPacks => 'Eliminare i pack selezionati?';
+
+  @override
+  String deleteSelectedPacksMessage(int count) {
+    return 'Verranno rimossi $count pack dall\'app.';
+  }
+
+  @override
+  String get selectAll => 'Seleziona tutto';
+
+  @override
+  String get clearSelection => 'Deseleziona';
 }

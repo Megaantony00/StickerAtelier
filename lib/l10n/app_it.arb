@@ -170,5 +170,27 @@
   "whatsappProviderUnavailable": "WhatsApp non riesce a leggere il provider degli sticker. Verifica che WhatsApp sia installato e aggiornato.",
   "fromGallery": "Dalla galleria",
   "startFromExisting": "Parti da uno sticker esistente",
-  "selectExistingSticker": "Seleziona uno sticker esistente"
+  "selectExistingSticker": "Seleziona uno sticker esistente",
+  "textBackground": "Sfondo",
+  "noBackground": "Nessuno sfondo",
+  "selectPacks": "Seleziona pack",
+  "selectedPacks": "{count} selezionati",
+  "@selectedPacks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteSelectedPacks": "Eliminare i pack selezionati?",
+  "deleteSelectedPacksMessage": "Verranno rimossi {count} pack dall'app.",
+  "@deleteSelectedPacksMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Seleziona tutto",
+  "clearSelection": "Deseleziona"
 }

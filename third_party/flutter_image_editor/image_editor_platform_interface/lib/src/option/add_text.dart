@@ -20,9 +20,7 @@ class AddTextOption implements Option {
 
   @override
   Map<String, Object> get transferValue {
-    return <String, Object>{
-      'texts': texts.map((e) => e.toJson()).toList(),
-    };
+    return <String, Object>{'texts': texts.map((e) => e.toJson()).toList()};
   }
 }
 
@@ -36,6 +34,7 @@ class EditorText {
     this.fontName = '',
     this.outlineColor = Colors.transparent,
     this.outlineWidth = 0,
+    this.backgroundColor = Colors.transparent,
   });
 
   /// The text.
@@ -55,6 +54,7 @@ class EditorText {
 
   Color outlineColor;
   double outlineWidth;
+  Color backgroundColor;
 
   Map<String, Object> toJson() {
     return <String, Object>{
@@ -64,7 +64,8 @@ class EditorText {
       'size': fontSize,
       'fill': textColor.toARGB32(),
       'outline': outlineColor.toARGB32(),
-      'outlineWidth': outlineWidth
+      'outlineWidth': outlineWidth,
+      'background': backgroundColor.toARGB32(),
     };
   }
 }
