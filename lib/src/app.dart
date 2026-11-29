@@ -105,6 +105,7 @@ class StickersAppState extends State<StickersApp> {
           ],
           supportedLocales: const [
             Locale('en', ''), // English, no country code
+            Locale('it', ''),
             Locale('de', ''),
             Locale('fr', ''),
             Locale('ru', ''),

@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "@@author": "lolocomotive",
-  "appTitle": "Sticker maker",
+  "appTitle": "StickerAtelier",
   "@appTitle": {
     "description": "The title of the application"
   },
@@ -127,5 +127,20 @@
   "trimFailedMsg": "Try another video, and if it still doesn't work, head to GitHub to submit an Issue",
   "fontsManagerDetails": "Add/remove fonts of the app",
   "clearCache": "Clear cache",
-  "thisWillRestart": "This will restart the app"
+  "thisWillRestart": "This will restart the app",
+  "importOptions": "Import",
+  "importPackFile": "Pack file (.zip, .wastickers)",
+  "importWhatsAppStickers": "Stickers from the WhatsApp folder",
+  "importWhatsAppStickersHint": "Choose 3 to 30 .webp stickers from the WhatsApp Stickers folder.",
+  "noValidStickers": "No valid stickers selected.",
+  "needAtLeastThreeStickers": "At least 3 stickers are required.",
+  "animatedPackReadOnly": "Animated pack: read-only. Frame editing is not supported.",
+  "fixingPack": "Optimizing stickers...",
+  "packFixed": "Pack optimized for WhatsApp.",
+  "packTooLarge": "Sticker is still too large after compression.",
+  "selectStickers": "Select stickers",
+  "importFromWhatsApp": "Import from WhatsApp",
+  "whatsappImport": "WhatsApp import",
+  "whatsappImportStatic": "WhatsApp static",
+  "whatsappImportAnimated": "WhatsApp animated"
 }

@@ -2,10 +2,12 @@
 
 Data: 2026-11-28
 Stato: Fase 0 completata (2026-11-29); `pack_core` include modelli, validazione,
-parser WebP e codec `.wastickers`/zip con 32 test; import/export integrati e
+parser WebP e codec `.wastickers`/zip con 37 test; import/export integrati e
 verificati sul tablet (statici, animati, tray mancante); provider verificato su
-WhatsApp con un pack demo e invio sticker; prossimo passo rifinitura UI/editor e
-nuovi test di regressione.
+WhatsApp con un pack demo e invio sticker. Aggiunti import multi-selezione dalla
+cartella WhatsApp, normalizzazione automatica degli statici (512×512, ≤100 KB,
+tray 96×96) e blocco dell'editing dei pack animati; 7 test app. Prossimo passo:
+test di un pack animato su WhatsApp, auto-updater interno e rifinitura UI.
 
 ## 0. Decisioni bloccate
 
@@ -144,12 +146,13 @@ Le implementazioni iOS future saranno adattatori separati; il core resta uguale.
 
 ### Import dalla cartella WhatsApp
 
-1. L'utente seleziona la cartella con SAF.
-2. Scansione `.webp`, parsing header, dedupe per hash.
-3. Griglia di selezione; l'utente sceglie gli sticker.
-4. Creazione pack (minimo 3) o bozza.
-5. Tray automatico dal primo sticker o scelta manuale.
-6. Validazione e salvataggio.
+1. L'utente seleziona uno o più `.webp` con il file picker (cartella
+   `WhatsApp Stickers`).
+2. Parsing header WebP, verifica 512×512 e dedupe dei file non validi.
+3. Statici e animati vengono separati in due pack distinti.
+4. Creazione pack (minimo 3 sticker per gruppo).
+5. Tray automatico dal primo frame del primo sticker.
+6. Validazione e salvataggio; gli scarti vengono conteggiati.
 
 ### Pubblicazione su WhatsApp
 
@@ -295,9 +298,13 @@ Verificato sul telefono (Android 15, app `de.loicezt.stickers` 1.3.0,
 
 ## 11. Prossimi passi
 
-1. Installare Flutter stabile in `.tools/` e verificare `flutter doctor`.
-2. Clonare l'upstream e preparare il fork/rebrand (senza push).
-3. Vendorizzare le dipendenze forkate e impostare la CI.
-4. Implementare `pack_core`, validazione e codec con fixture sintetiche.
-5. Preparare provider e import wizard; test su tablet.
-6. Eseguire gli spike SAF e animato con il telefono quando sarà libero.
+1. Testare un pack animato generico su WhatsApp: import, aggiunta e invio.
+2. Implementare l'auto-updater interno: manifest GitHub configurabile,
+   download, verifica hash, changelog e conferma prima dell'installazione.
+   Richiede `INTERNET` nella release solo per il controllo aggiornamenti.
+3. Rifinire UI e branding: icona, screenshot demo con "Demo Pack" e immagini
+   orizzontali coerenti per il README.
+4. Ampliare i test: contratto del provider, regressioni UI e build CI release
+   con split per ABI.
+5. Preparare la chiave di firma release e la prima release GitHub, solo dopo
+   conferma esplicita dell'utente.

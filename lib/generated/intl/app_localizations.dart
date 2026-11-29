@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' as intl;
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
 import 'app_localizations_ru.dart';
 
 // ignore_for_file: type=lint
@@ -99,13 +100,14 @@ abstract class AppLocalizations {
     Locale('de'),
     Locale('en'),
     Locale('fr'),
+    Locale('it'),
     Locale('ru')
   ];
 
   /// The title of the application
   ///
   /// In en, this message translates to:
-  /// **'Sticker maker'**
+  /// **'StickerAtelier'**
   String get appTitle;
 
   /// No description provided for @title.
@@ -845,6 +847,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will restart the app'**
   String get thisWillRestart;
+
+  /// No description provided for @importOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importOptions;
+
+  /// No description provided for @importPackFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack file (.zip, .wastickers)'**
+  String get importPackFile;
+
+  /// No description provided for @importWhatsAppStickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stickers from the WhatsApp folder'**
+  String get importWhatsAppStickers;
+
+  /// No description provided for @importWhatsAppStickersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 3 to 30 .webp stickers from the WhatsApp Stickers folder.'**
+  String get importWhatsAppStickersHint;
+
+  /// No description provided for @noValidStickers.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid stickers selected.'**
+  String get noValidStickers;
+
+  /// No description provided for @needAtLeastThreeStickers.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 3 stickers are required.'**
+  String get needAtLeastThreeStickers;
+
+  /// No description provided for @animatedPackReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated pack: read-only. Frame editing is not supported.'**
+  String get animatedPackReadOnly;
+
+  /// No description provided for @fixingPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimizing stickers...'**
+  String get fixingPack;
+
+  /// No description provided for @packFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack optimized for WhatsApp.'**
+  String get packFixed;
+
+  /// No description provided for @packTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker is still too large after compression.'**
+  String get packTooLarge;
+
+  /// No description provided for @selectStickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Select stickers'**
+  String get selectStickers;
+
+  /// No description provided for @importFromWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from WhatsApp'**
+  String get importFromWhatsApp;
+
+  /// No description provided for @whatsappImport.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp import'**
+  String get whatsappImport;
+
+  /// No description provided for @whatsappImportStatic.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp static'**
+  String get whatsappImportStatic;
+
+  /// No description provided for @whatsappImportAnimated.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp animated'**
+  String get whatsappImportAnimated;
 }
 
 class _AppLocalizationsDelegate
@@ -858,7 +950,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['de', 'en', 'fr', 'ru'].contains(locale.languageCode);
+      <String>['de', 'en', 'fr', 'it', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -873,6 +965,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'fr':
       return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
     case 'ru':
       return AppLocalizationsRu();
   }

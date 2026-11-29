@@ -28,16 +28,14 @@ jobs:
       - name: Dependencies
         run: flutter pub get
 
+      - name: Localizations
+        run: flutter gen-l10n
+
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
       - name: Test
-        run: |
-          if [ -d test ]; then
-            flutter test
-          else
-            echo "No app tests yet"
-          fi
+        run: flutter test
 
       - name: pack_core tests
         run: |

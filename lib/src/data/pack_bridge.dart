@@ -119,7 +119,10 @@ Future<StickerPack> stickerPackFromArchive(
     );
   }
 
-  _validate(info);
+  // Static stickers can be resized/re-encoded after import, so their size and
+  // dimension errors are fixed by StickerPack.normalizeStaticStickers().
+  // Animated stickers and everything else are validated strictly.
+  _validate(info, allowFixableStaticIssues: true);
 
   var id = info.identifier;
   while (existingIds.contains(id)) {
@@ -166,10 +169,22 @@ Future<StickerPack> stickerPackFromArchive(
   );
 }
 
-void _validate(PackInfo info) {
+void _validate(
+  PackInfo info, {
+  bool allowFixableStaticIssues = false,
+}) {
   final result = PackValidator().validate(info);
-  if (result.isValid) return;
-  final messages = result.errors.map((issue) => issue.message).join(' ');
+  final errors = result.errors.where((issue) {
+    if (!allowFixableStaticIssues) return true;
+    final index = issue.stickerIndex;
+    if (index == null) return true;
+    final sticker = info.stickers[index];
+    if (sticker.isAnimated) return true;
+    return issue.code != 'sticker.dimensions' &&
+        issue.code != 'sticker.tooLarge';
+  }).toList();
+  if (errors.isEmpty) return;
+  final messages = errors.map((issue) => issue.message).join(' ');
   throw PackArchiveException('Invalid pack: $messages');
 }
 

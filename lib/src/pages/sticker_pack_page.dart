@@ -11,6 +11,7 @@ import 'package:stickers/src/dialogs/delete_confirm_dialog.dart';
 import 'package:stickers/src/dialogs/edit_pack_dialog.dart';
 import 'package:stickers/src/dialogs/edit_sticker_dialog.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
+import 'package:stickers/src/dialogs/sticker_preview_dialog.dart';
 import 'package:stickers/src/globals.dart';
 import 'package:stickers/src/pages/crop_page.dart';
 import 'package:stickers/src/pages/default_page.dart';
@@ -40,7 +41,9 @@ class StickerPackPageState extends State<StickerPackPage> {
                 IconButton(
                   tooltip: AppLocalizations.of(context)!.edit,
                   onPressed: () {
-                    showDialog(context: context, builder: (context) => EditPackDialog(widget.pack))
+                    showDialog(
+                            context: context,
+                            builder: (context) => EditPackDialog(widget.pack))
                         .then((value) => setState(() {}));
                   },
                   icon: const Icon(Icons.edit),
@@ -50,7 +53,8 @@ class StickerPackPageState extends State<StickerPackPage> {
                   onPressed: () {
                     showDialog<bool>(
                         context: context,
-                        builder: (context) => DeleteConfirmDialog(widget.pack.title)).then(
+                        builder: (context) =>
+                            DeleteConfirmDialog(widget.pack.title)).then(
                       (value) async {
                         if (value == true) {
                           packs.remove(widget.pack);
@@ -58,7 +62,8 @@ class StickerPackPageState extends State<StickerPackPage> {
                           if (context.mounted) {
                             Navigator.of(context).pop();
                           }
-                          Directory("$packsDir/${widget.pack.id}").delete(recursive: true);
+                          Directory("$packsDir/${widget.pack.id}")
+                              .delete(recursive: true);
                           savePacks(packs);
                         }
                       },
@@ -68,71 +73,119 @@ class StickerPackPageState extends State<StickerPackPage> {
                 ),
               ],
               title: widget.pack.title,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: GridView.builder(
-                    itemCount: widget.pack.stickers.length + 1,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: colCount(MediaQuery.of(context).size.width),
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
+              child: Column(
+                children: [
+                  if (widget.pack.animated)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.lock_outline, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              AppLocalizations.of(context)!
+                                  .animatedPackReadOnly,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    itemBuilder: (context, index) {
-                      if (index == widget.pack.stickers.length) {
-                        bool disabled = widget.pack.stickers.length >= 30;
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(
-                              color: disabled ? Colors.grey : Theme.of(context).colorScheme.primary,
-                              width: 2,
-                            ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: GridView.builder(
+                          itemCount: widget.pack.stickers.length +
+                              (widget.pack.animated ? 0 : 1),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount:
+                                colCount(MediaQuery.of(context).size.width),
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 8,
                           ),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(24),
-                            onTap: disabled ? null : () => _createSticker(index),
-                            child: Icon(
-                              Icons.add,
-                              size: 40,
-                              color: disabled ? Colors.grey : Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                        );
-                      }
-                      return Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
-                          color: Color.lerp(Theme.of(context).colorScheme.primary,
-                              Theme.of(context).colorScheme.surface, .7),
-                          boxShadow: [
-                            BoxShadow(
-                              offset: Offset(1, 1),
-                              blurRadius: 3,
-                              color: Theme.of(context).brightness == Brightness.light
-                                  ? Colors.black26
-                                  : Colors.black12,
-                            )
-                          ],
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: index >= widget.pack.stickers.length
-                            ? null
-                            : CustomPaint(
+                          itemBuilder: (context, index) {
+                            if (!widget.pack.animated &&
+                                index == widget.pack.stickers.length) {
+                              bool disabled = widget.pack.stickers.length >= 30;
+                              return Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(24),
+                                  border: Border.all(
+                                    color: disabled
+                                        ? Colors.grey
+                                        : Theme.of(context).colorScheme.primary,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(24),
+                                  onTap: disabled
+                                      ? null
+                                      : () => _createSticker(index),
+                                  child: Icon(
+                                    Icons.add,
+                                    size: 40,
+                                    color: disabled
+                                        ? Colors.grey
+                                        : Theme.of(context).colorScheme.primary,
+                                  ),
+                                ),
+                              );
+                            }
+                            return Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
+                                color: Color.lerp(
+                                    Theme.of(context).colorScheme.primary,
+                                    Theme.of(context).colorScheme.surface,
+                                    .7),
+                                boxShadow: [
+                                  BoxShadow(
+                                    offset: Offset(1, 1),
+                                    blurRadius: 3,
+                                    color: Theme.of(context).brightness ==
+                                            Brightness.light
+                                        ? Colors.black26
+                                        : Colors.black12,
+                                  )
+                                ],
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: CustomPaint(
                                 painter: CheckerPainter(context),
                                 child: GestureDetector(
-                                  child: Image.file(File(widget.pack.stickers[index].source)),
+                                  child: Image.file(
+                                      File(widget.pack.stickers[index].source)),
                                   onTap: () {
                                     showDialog(
                                       context: context,
-                                      builder: ((context) => EditStickerDialog(widget.pack, index)),
+                                      builder: ((context) =>
+                                          widget.pack.animated
+                                              ? StickerPreviewDialog(
+                                                  widget.pack, index)
+                                              : EditStickerDialog(
+                                                  widget.pack, index)),
                                     ).then(
                                       (_) => setState(() {}),
                                     );
                                   },
                                 ),
                               ),
-                      );
-                    }),
+                            );
+                          }),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -155,7 +208,8 @@ class StickerPackPageState extends State<StickerPackPage> {
                     Opacity(
                       opacity: .7,
                       child: Text(
-                        AppLocalizations.of(context)!.youCanTHaveMoreThan30Stickers,
+                        AppLocalizations.of(context)!
+                            .youCanTHaveMoreThan30Stickers,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -176,8 +230,10 @@ class StickerPackPageState extends State<StickerPackPage> {
                         child: FilledButton(
                           onPressed: widget.pack.stickers.length < 3
                               ? null
-                              : () => sendToWhatsappWithErrorHandling(widget.pack, context),
-                          child: Text(AppLocalizations.of(context)!.addToWhatsapp),
+                              : () => sendToWhatsappWithErrorHandling(
+                                  widget.pack, context),
+                          child:
+                              Text(AppLocalizations.of(context)!.addToWhatsapp),
                         ),
                       ),
                     ],
@@ -192,35 +248,22 @@ class StickerPackPageState extends State<StickerPackPage> {
   }
 
   Future<void> _createSticker(int index) async {
+    // Animated packs are pass-through: never add, crop or re-encode frames.
+    if (widget.pack.animated) return;
     try {
       final ImagePicker picker = ImagePicker();
-      if (widget.pack.animated) {
-        final XFile? video = await picker.pickVideo(source: ImageSource.gallery);
-        if (video == null) return;
-        if (!mounted) return;
-        Navigator.pushNamed(
-          context,
-          "/crop_video",
-          arguments: EditArguments(
-            pack: widget.pack,
-            index: index,
-            mediaPath: video.path,
-          ),
-        ).then((value) => setState(() {}));
-      } else {
-        final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-        if (image == null) return; //TODO add Snackbar warning
-        if (!mounted) return;
-        Navigator.pushNamed(
-          context,
-          "/crop",
-          arguments: EditArguments(
-            pack: widget.pack,
-            index: index,
-            mediaPath: image.path,
-          ),
-        ).then((value) => setState(() {}));
-      }
+      final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+      if (image == null) return; //TODO add Snackbar warning
+      if (!mounted) return;
+      Navigator.pushNamed(
+        context,
+        "/crop",
+        arguments: EditArguments(
+          pack: widget.pack,
+          index: index,
+          mediaPath: image.path,
+        ),
+      ).then((value) => setState(() {}));
     } on Exception catch (e) {
       if (mounted) {
         showDialog(

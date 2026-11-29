@@ -36,14 +36,19 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-003 — Sticker statico oltre 100 KB rifiutato
 
-- Stato: **da verificare**
+- Stato: **corretto, da verificare su dispositivo**
 - Riferimento: upstream issue #20.
 - Sintomo: un pack con sticker statico >100 KB non viene aggiunto a WhatsApp.
-- Correzione proposta: validazione e compressione con quality loop.
-- File: editor/validation; test con il sample WhatsApp
-  `STK-20261111-WA0002.webp` (120544 byte).
-- Regressione: il pack con quello sticker viene bloccato o compresso; non deve
-  essere inviato così com'è.
+- Correzione: `StickerPack.normalizeStaticStickers()` ricodifica gli statici
+  con quality loop (80/60/40/20/10) e li porta a 512×512, preservando le
+  proporzioni e centrando su tela trasparente. Viene eseguita su import e prima
+  dell'invio; i pack animati sono esclusi.
+- File: `lib/src/data/sticker_pack.dart`, `lib/src/data/load_store.dart`,
+  `lib/src/data/pack_bridge.dart`.
+- Regressione: importare uno sticker statico oltre 100 KB, verificare che il
+  file finale sia 512×512 e ≤100 KB prima dell'invio. Il sample reale
+  `STK-20261111-WA0002.webp` (120544 byte) non è ancora stato ritestato sul
+  dispositivo.
 
 ### BUG-004 — Provider non trovato su custom ROM
 
@@ -168,6 +173,34 @@ questo file e controllare le voci `da verificare`.
 - File: `lib/src/data/load_store.dart`, `packages/pack_core`.
 - Regressione: importare `ADV-2` e verificare tray generato oppure errore
   azionabile.
+
+### BUG-015 — Salvataggio pack fallisce se manca la cartella `packs`
+
+- Stato: **verificato**
+- Sintomo: `PathNotFoundException` scrivendo `packs.json` quando `packsDir` non
+  esiste ancora; emerso nei test dell'import WhatsApp con zero pack validi.
+- Causa: `savePacks` non creava la directory di destinazione e
+  `importWhatsAppStickerFiles` salvava anche quando non aveva importato nulla.
+- Correzione: `savePacks` crea la directory padre; l'import salva solo se ha
+  almeno un pack valido.
+- File: `lib/src/data/load_store.dart`,
+  `lib/src/data/whatsapp_stickers_importer.dart`.
+- Regressione: `flutter test` (4 test import WhatsApp) verde.
+
+### Verifica automatica — 2026-11-29
+
+- `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
+- `flutter test`: 7 test verdi (parità ARB EN/IT, locale IT generata, import
+  statici, separazione statici/animati, file invalidi, dimensioni errate,
+  blocco editing animati con preview sola lettura).
+- `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
+  512×512 senza distorsione).
+- `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.2 MB,
+  arm64-v8a 22.1 MB, x86_64 23.7 MB. La release arm64 non contiene
+  `INTERNET` né `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`,
+  `versionCode=2001`.
+- Non ancora verificati su dispositivo: blocco editing animati, import da
+  cartella WhatsApp reale e compressione di uno sticker >100 KB.
 
 ### Verifica WhatsApp su telefono — 2026-11-29
 

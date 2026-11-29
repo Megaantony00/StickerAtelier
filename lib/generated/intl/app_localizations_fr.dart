@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Stickers';
+  String get appTitle => 'StickerAtelier';
 
   @override
   String get title => 'Titre';
@@ -399,4 +399,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get thisWillRestart => 'Ceci redémarrera l\'application';
+
+  @override
+  String get importOptions => 'Import';
+
+  @override
+  String get importPackFile => 'Pack file (.zip, .wastickers)';
+
+  @override
+  String get importWhatsAppStickers => 'Stickers from the WhatsApp folder';
+
+  @override
+  String get importWhatsAppStickersHint =>
+      'Choose 3 to 30 .webp stickers from the WhatsApp Stickers folder.';
+
+  @override
+  String get noValidStickers => 'No valid stickers selected.';
+
+  @override
+  String get needAtLeastThreeStickers => 'At least 3 stickers are required.';
+
+  @override
+  String get animatedPackReadOnly =>
+      'Animated pack: read-only. Frame editing is not supported.';
+
+  @override
+  String get fixingPack => 'Optimizing stickers...';
+
+  @override
+  String get packFixed => 'Pack optimized for WhatsApp.';
+
+  @override
+  String get packTooLarge => 'Sticker is still too large after compression.';
+
+  @override
+  String get selectStickers => 'Select stickers';
+
+  @override
+  String get importFromWhatsApp => 'Import from WhatsApp';
+
+  @override
+  String get whatsappImport => 'WhatsApp import';
+
+  @override
+  String get whatsappImportStatic => 'WhatsApp static';
+
+  @override
+  String get whatsappImportAnimated => 'WhatsApp animated';
 }

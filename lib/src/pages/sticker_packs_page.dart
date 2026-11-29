@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stickers/generated/intl/app_localizations.dart';
 import 'package:stickers/src/constants.dart';
 import 'package:stickers/src/data/load_store.dart';
+import 'package:stickers/src/data/whatsapp_stickers_importer.dart';
 import 'package:stickers/src/dialogs/create_pack_dialog.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
 import 'package:stickers/src/globals.dart';
@@ -32,6 +33,97 @@ class StickerPacksPageState extends State<StickerPacksPage> {
     setState(() {});
   }
 
+  Future<void> _showImportOptions() async {
+    final l10n = AppLocalizations.of(context)!;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.folder_zip),
+              title: Text(l10n.importPackFile),
+              onTap: () => Navigator.pop(context, 'pack'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.chat),
+              title: Text(l10n.importWhatsAppStickers),
+              subtitle: Text(l10n.importWhatsAppStickersHint),
+              onTap: () => Navigator.pop(context, 'whatsapp'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'pack') await _importPackFile();
+    if (choice == 'whatsapp') await _importWhatsAppStickers();
+  }
+
+  Future<void> _importPackFile() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.any,
+      allowMultiple: true,
+      dialogTitle: AppLocalizations.of(context)!.selectPack,
+    );
+    if (result == null) return;
+    for (final file in result.files) {
+      if (file.path == null) continue;
+      try {
+        await importPack(File(file.path!));
+        if (mounted) setState(() {});
+      } on Exception catch (error, stack) {
+        debugPrint(error.toString());
+        debugPrintStack(stackTrace: stack);
+        if (!mounted) return;
+        showDialog(
+          context: context,
+          builder: (context) => ErrorDialog(
+            title: AppLocalizations.of(context)!.couldntImportPack,
+            message: AppLocalizations.of(context)!.checkPack,
+          ),
+        );
+      }
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _importWhatsAppStickers() async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.any,
+      allowMultiple: true,
+      dialogTitle: l10n.selectStickers,
+    );
+    if (result == null) return;
+    final files = result.files
+        .where((file) => file.path != null)
+        .map((file) => File(file.path!))
+        .toList();
+    if (files.isEmpty) return;
+    try {
+      await importWhatsAppStickerFiles(
+        files,
+        staticName: l10n.whatsappImportStatic,
+        animatedName: l10n.whatsappImportAnimated,
+      );
+      if (mounted) setState(() {});
+    } on Exception catch (error, stack) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stack);
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        builder: (context) => ErrorDialog(
+          title: l10n.couldntImportPack,
+          message: l10n.noValidStickers,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultSliverActivity(
@@ -50,29 +142,7 @@ class StickerPacksPageState extends State<StickerPacksPage> {
         children: [
           FloatingActionButton(
             tooltip: AppLocalizations.of(context)!.import,
-            onPressed: () async {
-              FilePickerResult? result = await FilePicker.platform.pickFiles(
-                  type: FileType.any,
-                  allowMultiple: true,
-                  dialogTitle: AppLocalizations.of(context)!.selectPack);
-              if (result == null) return;
-              for (final f in result.files) {
-                try {
-                  await importPack(File(f.path!));
-                  setState(() {});
-                } on Exception catch (e, st) {
-                  debugPrint(e.toString());
-                  debugPrintStack(stackTrace: st);
-                  if (!context.mounted) return;
-                  showDialog(
-                      context: context,
-                      builder: (context) => ErrorDialog(
-                          title: AppLocalizations.of(context)!.couldntImportPack,
-                          message: AppLocalizations.of(context)!.checkPack));
-                }
-              }
-              setState(() {});
-            },
+            onPressed: _showImportOptions,
             mini: true,
             child: const Icon(Icons.upload_file),
           ),
@@ -82,7 +152,9 @@ class StickerPacksPageState extends State<StickerPacksPage> {
           FloatingActionButton.extended(
             backgroundColor: Theme.of(context).colorScheme.primary,
             onPressed: () {
-              showDialog(context: context, builder: (_) => CreatePackDialog(packs)).then(
+              showDialog(
+                  context: context,
+                  builder: (_) => CreatePackDialog(packs)).then(
                 (_) => setState(() {
                   savePacks(packs);
                 }),
@@ -113,7 +185,8 @@ class StickerPacksPageState extends State<StickerPacksPage> {
                   Opacity(
                     opacity: .8,
                     child: Text(
-                      AppLocalizations.of(context)!.clickOnTheBottomRightToAddAStickerPack,
+                      AppLocalizations.of(context)!
+                          .clickOnTheBottomRightToAddAStickerPack,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -122,7 +195,8 @@ class StickerPacksPageState extends State<StickerPacksPage> {
             )
           : ListView.separated(
               separatorBuilder: (context, index) => Container(),
-              itemBuilder: (context, index) => StickerPackPreviewCard(packs[index], () {
+              itemBuilder: (context, index) =>
+                  StickerPackPreviewCard(packs[index], () {
                 setState(() {});
               }),
               itemCount: packs.length,

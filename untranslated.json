@@ -1,1 +1,55 @@
-{}
+{
+  "de": [
+    "importOptions",
+    "importPackFile",
+    "importWhatsAppStickers",
+    "importWhatsAppStickersHint",
+    "noValidStickers",
+    "needAtLeastThreeStickers",
+    "animatedPackReadOnly",
+    "fixingPack",
+    "packFixed",
+    "packTooLarge",
+    "selectStickers",
+    "importFromWhatsApp",
+    "whatsappImport",
+    "whatsappImportStatic",
+    "whatsappImportAnimated"
+  ],
+
+  "fr": [
+    "importOptions",
+    "importPackFile",
+    "importWhatsAppStickers",
+    "importWhatsAppStickersHint",
+    "noValidStickers",
+    "needAtLeastThreeStickers",
+    "animatedPackReadOnly",
+    "fixingPack",
+    "packFixed",
+    "packTooLarge",
+    "selectStickers",
+    "importFromWhatsApp",
+    "whatsappImport",
+    "whatsappImportStatic",
+    "whatsappImportAnimated"
+  ],
+
+  "ru": [
+    "importOptions",
+    "importPackFile",
+    "importWhatsAppStickers",
+    "importWhatsAppStickersHint",
+    "noValidStickers",
+    "needAtLeastThreeStickers",
+    "animatedPackReadOnly",
+    "fixingPack",
+    "packFixed",
+    "packTooLarge",
+    "selectStickers",
+    "importFromWhatsApp",
+    "whatsappImport",
+    "whatsappImportStatic",
+    "whatsappImportAnimated"
+  ]
+}

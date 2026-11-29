@@ -118,6 +118,12 @@ class SettingsPage extends StatelessWidget {
                               child: Text("English"),
                             )),
                         DropdownMenuItem(
+                            value: "it",
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                              child: Text("Italiano"),
+                            )),
+                        DropdownMenuItem(
                             value: "fr",
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8),

@@ -15,6 +15,7 @@ import 'package:stickers/src/globals.dart';
 
 void savePacks(List<StickerPack> packs) async {
   File output = File("$packsDir/packs.json");
+  output.parent.createSync(recursive: true);
   output.writeAsString(jsonEncode(packs.map((pack) => pack.toJson()).toList()));
 }
 
@@ -56,6 +57,13 @@ Future<void> importPack(File f) async {
     existingIds: packs.map((pack) => pack.id).toSet(),
   );
   packs.add(pack);
+  try {
+    await pack.normalizeStaticStickers();
+  } catch (_) {
+    packs.remove(pack);
+    await Directory('$packsDir/${pack.id}').delete(recursive: true);
+    rethrow;
+  }
   savePacks(packs);
 }
 
@@ -117,6 +125,14 @@ Future<void> _importStickify(File f) async {
       pack.trayIcon = destination.path;
     }
     packs.add(pack);
+    try {
+      await pack.normalizeStaticStickers();
+    } catch (_) {
+      packs.remove(pack);
+      await Directory('$packsDir/${pack.id}').delete(recursive: true);
+      await unzipDir.delete(recursive: true);
+      rethrow;
+    }
   }
 
   await unzipDir.delete(recursive: true);
@@ -126,13 +142,15 @@ Future<void> _importStickify(File f) async {
 Future<List<StickerPack>> getPacks() async {
   File input = File("$packsDir/packs.json");
   if (await input.exists()) {
-    return (jsonDecode(await input.readAsString()) as List).map((json) => StickerPack.fromJson(json)).toList();
+    return (jsonDecode(await input.readAsString()) as List)
+        .map((json) => StickerPack.fromJson(json))
+        .toList();
   }
   return List.empty(growable: true);
 }
 
-Future<Uint8List> cropSticker(
-    Rect cropRect, Uint8List rawImageData, StickerPack pack, int index, double rotation) async {
+Future<Uint8List> cropSticker(Rect cropRect, Uint8List rawImageData,
+    StickerPack pack, int index, double rotation) async {
   // Apply crop then scale then put on 512x512 transparent image in center
 
   final crop = ImageEditorOption();
@@ -152,8 +170,10 @@ Future<Uint8List> cropSticker(
       newSize.height.toInt(),
     ),
   );
-  crop.outputFormat = const OutputFormat.png(); // Ensure the format supports transparency
-  final intermediate = (await ImageEditor.editImage(image: rawImageData, imageEditorOption: crop))!;
+  crop.outputFormat =
+      const OutputFormat.png(); // Ensure the format supports transparency
+  final intermediate = (await ImageEditor.editImage(
+      image: rawImageData, imageEditorOption: crop))!;
 
   final option = ImageMergeOption(
     canvasSize: const Size.square(512),
@@ -180,11 +200,13 @@ void addToPack(StickerPack pack, int index, Uint8List data) {
   Directory("$packsDir/${pack.id}").createSync(recursive: true);
   File output;
   if (index == 30) {
-    output = File("$packsDir/${pack.id}/tray_${DateTime.now().millisecondsSinceEpoch}.webp");
+    output = File(
+        "$packsDir/${pack.id}/tray_${DateTime.now().millisecondsSinceEpoch}.webp");
     output.writeAsBytesSync(data);
     pack.trayIcon = output.path;
   } else {
-    output = File("$packsDir/${pack.id}/sticker_${index}_${DateTime.now().millisecondsSinceEpoch}.webp");
+    output = File(
+        "$packsDir/${pack.id}/sticker_${index}_${DateTime.now().millisecondsSinceEpoch}.webp");
     output.writeAsBytesSync(data);
     pack.stickers.add(Sticker(output.path, ["❤"]));
   }
@@ -196,7 +218,8 @@ void addToPack(StickerPack pack, int index, Uint8List data) {
 }
 
 Future<File> saveTemp(Uint8List data) async {
-  File output = File("$mediaCacheDir/${DateTime.now().millisecondsSinceEpoch}.tmp.webp");
+  File output =
+      File("$mediaCacheDir/${DateTime.now().millisecondsSinceEpoch}.tmp.webp");
   await output.writeAsBytes(data);
   return output;
 }

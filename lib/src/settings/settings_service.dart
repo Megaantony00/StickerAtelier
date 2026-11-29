@@ -41,6 +41,7 @@ class SettingsService {
 
   /// Gets the locale from the system settings if unset in config
   String _getLocale() {
+    if (Platform.localeName.startsWith("it")) return "it";
     if (Platform.localeName.startsWith("de")) return "de";
     if (Platform.localeName.startsWith("fr")) return "fr";
     return "en";
