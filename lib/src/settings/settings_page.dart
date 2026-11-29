@@ -8,6 +8,7 @@ import 'package:stickers/src/app.dart';
 import 'package:stickers/src/constants.dart';
 import 'package:stickers/src/dialogs/edit_quickmode_defaults_dialog.dart';
 import 'package:stickers/src/globals.dart';
+import 'package:stickers/src/settings/locale_utils.dart';
 import 'package:stickers/src/updater/update_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -38,7 +39,8 @@ class SettingsPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(AppLocalizations.of(context)!.theme),
-                Flexible(
+                SizedBox(
+                  width: 190,
                   child: Container(
                     padding: const EdgeInsets.only(left: 16, right: 8),
                     decoration: BoxDecoration(
@@ -50,6 +52,7 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ),
                     child: DropdownButton<ThemeMode>(
+                      isExpanded: true,
                       borderRadius: BorderRadius.circular(16),
                       dropdownColor: ElevationOverlay.applySurfaceTint(
                         Theme.of(context).colorScheme.surface,
@@ -94,7 +97,8 @@ class SettingsPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(AppLocalizations.of(context)!.language),
-                Flexible(
+                SizedBox(
+                  width: 190,
                   child: Container(
                     padding: const EdgeInsets.only(left: 16, right: 8),
                     decoration: BoxDecoration(
@@ -106,6 +110,7 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ),
                     child: DropdownButton<String>(
+                      isExpanded: true,
                       borderRadius: BorderRadius.circular(16),
                       dropdownColor: ElevationOverlay.applySurfaceTint(
                         Theme.of(context).colorScheme.surface,
@@ -115,6 +120,16 @@ class SettingsPage extends StatelessWidget {
                       underline: Container(),
                       value: controller.locale,
                       items: [
+                        DropdownMenuItem(
+                            value: "system",
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              child: Text(
+                                AppLocalizations.of(context)!.system,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            )),
                         DropdownMenuItem(
                             value: "en",
                             child: Padding(
@@ -153,8 +168,12 @@ class SettingsPage extends StatelessWidget {
                       ],
                       onChanged: (value) {
                         if (value == null) return;
+                        final code = resolveLocaleCode(
+                          value,
+                          WidgetsBinding.instance.platformDispatcher.locale,
+                        );
                         StickersApp.of(context)!
-                            .setLocale(Locale.fromSubtags(languageCode: value));
+                            .setLocale(Locale.fromSubtags(languageCode: code));
                         controller.updateLocale(value);
                       },
                     ),
@@ -272,7 +291,7 @@ class SettingsPage extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              String url = "https://github.com/lolocomotive/stickers";
+              String url = "https://github.com/Megaantony00/StickerAtelier";
               launchUrl(Uri.parse(url));
             },
             leading: Icon(Icons.code),

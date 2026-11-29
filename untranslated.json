@@ -42,7 +42,10 @@
     "updateManifestUrl",
     "updateDownloaded",
     "whatsappRejectedPack",
-    "whatsappProviderUnavailable"
+    "whatsappProviderUnavailable",
+    "fromGallery",
+    "startFromExisting",
+    "selectExistingSticker"
   ],
 
   "fr": [
@@ -88,7 +91,10 @@
     "updateManifestUrl",
     "updateDownloaded",
     "whatsappRejectedPack",
-    "whatsappProviderUnavailable"
+    "whatsappProviderUnavailable",
+    "fromGallery",
+    "startFromExisting",
+    "selectExistingSticker"
   ],
 
   "ru": [
@@ -134,6 +140,9 @@
     "updateManifestUrl",
     "updateDownloaded",
     "whatsappRejectedPack",
-    "whatsappProviderUnavailable"
+    "whatsappProviderUnavailable",
+    "fromGallery",
+    "startFromExisting",
+    "selectExistingSticker"
   ]
 }

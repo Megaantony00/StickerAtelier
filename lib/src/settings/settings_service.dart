@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stickers/src/updater/update_config.dart';
@@ -40,18 +38,10 @@ class SettingsService {
   Future<String> defaultAuthor() async =>
       _prefs.getString("defaultAuthor") ?? "auto-generated";
 
-  Future<String> locale() async => _prefs.getString("locale") ?? _getLocale();
+  Future<String> locale() async => _prefs.getString("locale") ?? "system";
 
   Future<String> updateManifestUrl() async =>
       _prefs.getString("updateManifestUrl") ?? defaultUpdateManifestUrl;
-
-  /// Gets the locale from the system settings if unset in config
-  String _getLocale() {
-    if (Platform.localeName.startsWith("it")) return "it";
-    if (Platform.localeName.startsWith("de")) return "de";
-    if (Platform.localeName.startsWith("fr")) return "fr";
-    return "en";
-  }
 
   /// Persists the user's preferred ThemeMode to local or remote storage.
   Future<void> updateThemeMode(ThemeMode theme) async {

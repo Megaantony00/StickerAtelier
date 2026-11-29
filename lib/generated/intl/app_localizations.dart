@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourceOnGithub.
   ///
   /// In en, this message translates to:
-  /// **'The source code for this app is available on GitHub under a GPL 3.0 License. Report bugs, request features or make a donation there.'**
+  /// **'The source code for this app is available on GitHub under a GPL 3.0 License.'**
   String get sourceOnGithub;
 
   /// No description provided for @addToPack.
@@ -1105,6 +1105,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.'**
   String get whatsappProviderUnavailable;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get fromGallery;
+
+  /// No description provided for @startFromExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from an existing sticker'**
+  String get startFromExisting;
+
+  /// No description provided for @selectExistingSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an existing sticker'**
+  String get selectExistingSticker;
 }
 
 class _AppLocalizationsDelegate

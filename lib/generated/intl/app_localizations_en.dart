@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceOnGithub =>
-      'The source code for this app is available on GitHub under a GPL 3.0 License. Report bugs, request features or make a donation there.';
+      'The source code for this app is available on GitHub under a GPL 3.0 License.';
 
   @override
   String get addToPack => 'Add to sticker pack';
@@ -536,4 +536,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsappProviderUnavailable =>
       'WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.';
+
+  @override
+  String get fromGallery => 'From gallery';
+
+  @override
+  String get startFromExisting => 'Start from an existing sticker';
+
+  @override
+  String get selectExistingSticker => 'Select an existing sticker';
 }

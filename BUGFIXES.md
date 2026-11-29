@@ -220,15 +220,15 @@ questo file e controllare le voci `da verificare`.
 ### Verifica automatica — 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 18 test verdi (parità ARB EN/IT, locale IT generata, import
+- `flutter test`: 22 test verdi (parità ARB EN/IT, locale IT generata, import
   statici, separazione statici/animati, file invalidi, dimensioni errate,
   blocco editing animati con preview sola lettura, confronto versioni,
   parsing manifest GitHub/custom/singola release, download, checksum errato, verifica
-  SHA-256 con server HTTP locale e classificazione errori WhatsApp).
+  SHA-256 con server HTTP locale, classificazione errori WhatsApp, locale di sistema e lista release vuota).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
 - `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.5 MB,
-  arm64-v8a 22.4 MB, x86_64 24.0 MB. La release include `INTERNET` e
+  arm64-v8a 22.5 MB, x86_64 24.0 MB. La release include `INTERNET` e
   `REQUEST_INSTALL_PACKAGES` per l'updater, non include
   `ACCESS_NETWORK_STATE`; `minSdk=26`, `targetSdk=36`, `versionCode=2002` (split: 2002+offset ABI).
 - Non ancora verificati su dispositivo: blocco editing animati, import da
@@ -256,6 +256,24 @@ questo file e controllare le voci `da verificare`.
 - Non ancora testato su dispositivo il flusso completo di download e
   installazione con un APK reale.
 - Esempio manifest: `docs/update-manifest.example.json`.
+
+### Verifica UI, import e updater — 2026-11-29
+
+- Import WhatsApp: il picker nativo apre DocumentsUI direttamente in
+  `WhatsApp > Media > WhatsApp Sticker Packs`; verificato sul telefono.
+- Lingua: aggiunta l'opzione **Sistema**; su telefono italiano l'app passa a
+  italiano. Il default per una installazione nuova è la lingua di sistema, con
+  fallback inglese.
+- Tema e lingua: i due selettori hanno ora la stessa larghezza fissa (190).
+- Updater: una lista release vuota non è più un errore; con 0.2.0 installata e
+  nessuna release pubblicata mostra “Hai già l'ultima versione” con icona
+  verde.
+- GitHub in Impostazioni: il link punta a `Megaantony00/StickerAtelier`; il
+  testo sotto è stato ridotto alla sola riga sulla licenza GPL.
+- Editor: il pulsante “+” permette di partire dalla galleria oppure da uno
+  sticker esistente del pack.
+- Screenshot demo rigenerati con pack generici (stella, cuore, faccina), senza
+  contenuti personali.
 
 ### Verifica WhatsApp su telefono — 2026-11-29
 
@@ -287,7 +305,7 @@ questo file e controllare le voci `da verificare`.
   Kotlin 2.1.20, JDK 21, NDK 29.0.14206865, CMake 3.22.1.
 - `flutter build apk --debug`: **ok**.
 - `flutter build apk --release --split-per-abi`: **ok**; armeabi-v7a 20.5 MB,
-  arm64-v8a 22.4 MB, x86_64 24.0 MB.
+  arm64-v8a 22.5 MB, x86_64 24.0 MB.
 - Release: `minSdk=26`, `targetSdk=36`, `INTERNET` e
   `REQUEST_INSTALL_PACKAGES` per l'updater, nessun `ACCESS_NETWORK_STATE`,
   provider `dev.stickeratelier.app.stickercontentprovider`.

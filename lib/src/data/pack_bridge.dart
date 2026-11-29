@@ -48,9 +48,7 @@ Future<PackArchive> archiveFromStickerPack(StickerPack pack) async {
   final trayPath = pack.trayIcon;
   if (trayPath != null && await File(trayPath).exists()) {
     final bytes = await File(trayPath).readAsBytes();
-    final extension = trayPath.toLowerCase().endsWith('.webp')
-        ? 'webp'
-        : 'png';
+    final extension = trayPath.toLowerCase().endsWith('.webp') ? 'webp' : 'png';
     final fileName = 'tray.$extension';
     tray = probeTrayIcon(fileName, bytes);
     assets[fileName] = bytes;
@@ -149,9 +147,8 @@ Future<StickerPack> stickerPackFromArchive(
   if (trayBytes == null) {
     throw PackArchiveException('Missing tray asset: ${tray.fileName}');
   }
-  final trayExtension = tray.fileName.toLowerCase().endsWith('.webp')
-      ? 'webp'
-      : 'png';
+  final trayExtension =
+      tray.fileName.toLowerCase().endsWith('.webp') ? 'webp' : 'png';
   final trayFile = File('${directory.path}/tray.$trayExtension');
   await trayFile.writeAsBytes(trayBytes, flush: true);
 

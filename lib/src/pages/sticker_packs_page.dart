@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stickers/generated/intl/app_localizations.dart';
 import 'package:stickers/src/constants.dart';
 import 'package:stickers/src/data/load_store.dart';
+import 'package:stickers/src/data/whatsapp_picker.dart';
 import 'package:stickers/src/data/whatsapp_stickers_importer.dart';
 import 'package:stickers/src/dialogs/create_pack_dialog.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
@@ -92,18 +93,9 @@ class StickerPacksPageState extends State<StickerPacksPage> {
 
   Future<void> _importWhatsAppStickers() async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.any,
-      allowMultiple: true,
-      dialogTitle: l10n.selectStickers,
-    );
-    if (result == null) return;
-    final files = result.files
-        .where((file) => file.path != null)
-        .map((file) => File(file.path!))
-        .toList();
-    if (files.isEmpty) return;
     try {
+      final files = await pickWhatsAppStickerFiles();
+      if (files.isEmpty) return;
       await importWhatsAppStickerFiles(
         files,
         staticName: l10n.whatsappImportStatic,

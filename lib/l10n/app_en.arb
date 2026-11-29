@@ -60,7 +60,7 @@
   "language": "Language",
   "pleaseEnterTitle": "Please enter a title",
   "pleaseEnterAuthor": "Please enter an author",
-  "sourceOnGithub": "The source code for this app is available on GitHub under a GPL 3.0 License. Report bugs, request features or make a donation there.",
+  "sourceOnGithub": "The source code for this app is available on GitHub under a GPL 3.0 License.",
   "addToPack": "Add to sticker pack",
   "checkIfFileValid": "Check if the provided file is valid.",
   "importError": "Couldn't import pack",
@@ -184,5 +184,8 @@
   "updateManifestUrl": "Update manifest URL",
   "updateDownloaded": "Update downloaded",
   "whatsappRejectedPack": "WhatsApp rejected the pack. Check the sticker count (3-30), 512x512 size, file limits and tray icon.",
-  "whatsappProviderUnavailable": "WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated."
+  "whatsappProviderUnavailable": "WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.",
+  "fromGallery": "From gallery",
+  "startFromExisting": "Start from an existing sticker",
+  "selectExistingSticker": "Select an existing sticker"
 }

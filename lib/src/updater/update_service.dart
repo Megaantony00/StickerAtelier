@@ -42,11 +42,7 @@ class UpdateService {
     } on FormatException {
       throw UpdateException('The update manifest is not valid JSON.');
     }
-    final releases = parseReleases(json);
-    if (releases.isEmpty) {
-      throw UpdateException('The update manifest contains no releases.');
-    }
-    return releases;
+    return parseReleases(json);
   }
 
   Future<AvailableUpdate?> check({

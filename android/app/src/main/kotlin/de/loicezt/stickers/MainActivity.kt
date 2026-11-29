@@ -1,8 +1,11 @@
 package de.loicezt.stickers
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.annotation.NonNull
 import androidx.annotation.RequiresApi
@@ -25,11 +28,14 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     private val METHOD_CHANNEL_NAME = "de.loicezt.stickers/methods"
     private val UPDATE_CHANNEL_NAME = "de.loicezt.stickers/updater"
+    private val WHATSAPP_PICKER_CHANNEL_NAME = "de.loicezt.stickers/whatsapp_picker"
     private val TRIM_CHANNEL_NAME = "de.loicezt.stickers/progress_trim"
     private val ECODE_CHANNEL_NAME = "de.loicezt.stickers/progress_encode"
+    private val REQUEST_WHATSAPP_STICKERS = 304
 
     private lateinit var cropAndScale: CropAndScale
     private lateinit var overlayAndEncode: OverlayAndEncode
+    private var pendingWhatsAppStickerResult: MethodChannel.Result? = null
     private val scope = CoroutineScope(
         Dispatchers.Main + SupervisorJob()
     )
@@ -166,6 +172,45 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            WHATSAPP_PICKER_CHANNEL_NAME
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "pickStickers" -> {
+                    if (pendingWhatsAppStickerResult != null) {
+                        result.error("ALREADY_ACTIVE", "Picker already open", null)
+                        return@setMethodCallHandler
+                    }
+                    pendingWhatsAppStickerResult = result
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                        try {
+                            putExtra(
+                                DocumentsContract.EXTRA_INITIAL_URI,
+                                DocumentsContract.buildDocumentUri(
+                                    "com.android.externalstorage.documents",
+                                    "primary:Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Sticker Packs"
+                                )
+                            )
+                        } catch (_: Exception) {
+                            // Fall back to the last DocumentsUI location.
+                        }
+                    }
+                    try {
+                        startActivityForResult(intent, REQUEST_WHATSAPP_STICKERS)
+                    } catch (e: Exception) {
+                        pendingWhatsAppStickerResult = null
+                        result.error("PICKER_FAILED", e.message, null)
+                    }
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
         // 2. Setup the EventChannel to stream updates to Flutter
         EventChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -231,8 +276,62 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_WHATSAPP_STICKERS) return
+        val result = pendingWhatsAppStickerResult ?: return
+        pendingWhatsAppStickerResult = null
+        if (resultCode != Activity.RESULT_OK || data == null) {
+            result.success(emptyList<String>())
+            return
+        }
+
+        val uris = mutableListOf<Uri>()
+        val clipData = data.clipData
+        if (clipData != null) {
+            for (index in 0 until clipData.itemCount) {
+                uris.add(clipData.getItemAt(index).uri)
+            }
+        } else {
+            data.data?.let { uris.add(it) }
+        }
+
+        val paths = uris.mapNotNull { copyUriToCache(it) }
+        result.success(paths)
+    }
+
+    private fun copyUriToCache(uri: Uri): String? {
+        return try {
+            var displayName = "sticker.webp"
+            contentResolver.query(
+                uri,
+                arrayOf(OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (index >= 0 && cursor.moveToFirst()) {
+                    displayName = cursor.getString(index) ?: displayName
+                }
+            }
+            val safeName = displayName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val directory = File(cacheDir, "whatsapp_stickers").apply { mkdirs() }
+            val destination = File.createTempFile("sticker_", "_$safeName", directory)
+            contentResolver.openInputStream(uri)?.use { input ->
+                destination.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            destination.absolutePath
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        pendingWhatsAppStickerResult = null
         cropAndScale.release()
         scope.cancel()
     }

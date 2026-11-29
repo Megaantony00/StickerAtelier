@@ -217,7 +217,11 @@ class _UpdateDialogState extends State<UpdateDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_l10n.checkForUpdates),
+      title: Text(
+        _state == _UpdatePhase.upToDate
+            ? _l10n.upToDate
+            : _l10n.checkForUpdates,
+      ),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(child: _buildContent()),
@@ -244,6 +248,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
           Icons.check_circle_outline,
           _l10n.upToDate,
           _l10n.currentVersionLabel(_currentVersion ?? ''),
+          color: Colors.green,
         );
       case _UpdatePhase.error:
         return Column(
@@ -278,13 +283,26 @@ class _UpdateDialogState extends State<UpdateDialog> {
         ],
       );
 
-  Widget _centeredMessage(IconData icon, String title, String subtitle) =>
+  Widget _centeredMessage(
+    IconData icon,
+    String title,
+    String subtitle, {
+    Color? color,
+  }) =>
       Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary),
+          Icon(
+            icon,
+            size: 48,
+            color: color ?? Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(height: 12),
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            title,
+            style:
+                Theme.of(context).textTheme.titleMedium?.copyWith(color: color),
+          ),
           const SizedBox(height: 4),
           Text(subtitle, textAlign: TextAlign.center),
         ],

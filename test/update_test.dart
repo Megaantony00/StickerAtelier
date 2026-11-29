@@ -122,6 +122,17 @@ void main() {
     expect(releases.single.version, '0.5.0');
   });
 
+  test('an empty release list means there is nothing to update', () {
+    expect(
+      buildAvailableUpdate(
+        currentVersion: '0.2.0',
+        abi: 'arm64-v8a',
+        releases: const [],
+      ),
+      isNull,
+    );
+  });
+
   test('infers ABI from asset names', () {
     expect(inferAbi('app-arm64-v8a-release.apk'), 'arm64-v8a');
     expect(inferAbi('app-armeabi-v7a-release.apk'), 'armeabi-v7a');

@@ -250,6 +250,38 @@ class StickerPackPageState extends State<StickerPackPage> {
   Future<void> _createSticker(int index) async {
     // Animated packs are pass-through: never add, crop or re-encode frames.
     if (widget.pack.animated) return;
+    final l10n = AppLocalizations.of(context)!;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: Text(l10n.fromGallery),
+              onTap: () => Navigator.pop(context, 'gallery'),
+            ),
+            if (widget.pack.stickers.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.copy),
+                title: Text(l10n.startFromExisting),
+                onTap: () => Navigator.pop(context, 'existing'),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'gallery') {
+      await _pickFromGallery(index);
+    } else if (choice == 'existing') {
+      await _pickExistingSticker();
+    }
+  }
+
+  Future<void> _pickFromGallery(int index) async {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? image = await picker.pickImage(source: ImageSource.gallery);
@@ -276,5 +308,57 @@ class StickerPackPageState extends State<StickerPackPage> {
             });
       }
     }
+  }
+
+  Future<void> _pickExistingSticker() async {
+    final l10n = AppLocalizations.of(context)!;
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.selectExistingSticker),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: GridView.builder(
+            shrinkWrap: true,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+            ),
+            itemCount: widget.pack.stickers.length,
+            itemBuilder: (context, index) => InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => Navigator.pop(context, index),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: CustomPaint(
+                  painter: CheckerPainter(context),
+                  child: Image.file(File(widget.pack.stickers[index].source)),
+                ),
+              ),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+        ],
+      ),
+    );
+    if (selected == null || !mounted) return;
+    Navigator.pushNamed(
+      context,
+      "/crop",
+      arguments: EditArguments(
+        pack: widget.pack,
+        index: widget.pack.stickers.length,
+        mediaPath: widget.pack.stickers[selected].source,
+      ),
+    ).then((value) => setState(() {}));
   }
 }

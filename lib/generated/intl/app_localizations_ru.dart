@@ -532,4 +532,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whatsappProviderUnavailable =>
       'WhatsApp could not read the sticker provider. Make sure WhatsApp is installed and updated.';
+
+  @override
+  String get fromGallery => 'From gallery';
+
+  @override
+  String get startFromExisting => 'Start from an existing sticker';
+
+  @override
+  String get selectExistingSticker => 'Select an existing sticker';
 }
