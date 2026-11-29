@@ -34,3 +34,7 @@ Thumbs.db
 
 # Local release signing material
 .keys/
+
+# Local release artifacts
+dist/
+

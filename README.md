@@ -61,8 +61,9 @@ On Windows, using the project-local SDK:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-.\.tools\flutter-3.38\flutter\bin\flutter.bat pub get
-.\.tools\flutter-3.38\flutter\bin\flutter.bat build apk --release
+$env:FLUTTER = "$env:USERPROFILE\Documents\Toolchains\flutter-3.38\flutter\bin\flutter.bat"
+& $env:FLUTTER pub get
+& $env:FLUTTER build apk --release
 ```
 
 Or:
@@ -75,7 +76,7 @@ The universal release APK is about 60 MB because it contains native libraries
 for every ABI. With `--split-per-abi` each APK is about 20-24 MB:
 
 ```powershell
-.\tools\flutter-3.38\flutter\bin\flutter.bat build apk --release --split-per-abi
+flutter build apk --release --split-per-abi
 ```
 
 The package is `dev.stickeratelier.app`; the provider authority is

@@ -56,11 +56,11 @@ Using the attached StickerAtelier icon as the exact style reference, create a
 same palette (deep indigo #1F1B4B, teal #2EC4B6, coral #FF6B6B, warm yellow
 #FFD166, off-white #F7F5FF), same soft shadows and clean edges.
 
-Scene: the app icon's sticker stack floats slightly above an abstract indigo
-surface, with a few blank sticker cards fanned out behind it. A subtle teal
-paint stroke and coral sparkle frame the composition on the right. Leave clean
-negative space on the left third for a headline added later in HTML; do not
-bake any text into the image.
+Scene: the app icon's sticker stack sits on the left third, slightly above an
+abstract indigo surface, with a few blank sticker cards fanned out behind it. A
+subtle teal paint stroke and coral sparkle frame the composition on the left.
+Leave clean negative space on the right two-thirds for a headline and body text
+added later in HTML; do not bake any text into the image.
 
 No device mockup, no WhatsApp or Meta logos, no green branding, no text, no
 letters, no real sticker packs, no people, no watermark.
@@ -132,10 +132,11 @@ Use the attached StickerAtelier icon as the exact style reference. Create a
 1600x900 horizontal hero image for the GitHub README. Match the icon's premium
 flat-vector clay style, palette, soft shadows and rounded sticker shapes.
 
-Scene: the icon's stacked sticker cards with the smiling star float slightly
-above an abstract deep-indigo surface. A coral sparkle and a teal paint brush
-stroke frame the right side. Keep the left third clean and uncluttered for a
-headline added later in HTML. No text, no letters, no numbers.
+Scene: the icon's stacked sticker cards with the smiling star sit on the left
+third, slightly above an abstract deep-indigo surface. A coral sparkle and a
+teal paint brush stroke frame the left side. Keep the right two-thirds clean and
+uncluttered for a headline and body text added later in HTML. No text, no
+letters, no numbers.
 
 Palette: deep indigo #1F1B4B, off-white #F7F5FF, teal #2EC4B6, coral #FF6B6B,
 warm yellow #FFD166. High contrast, cheerful but premium.
