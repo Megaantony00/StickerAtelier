@@ -13,8 +13,10 @@ Studio offline per sticker pack WhatsApp su Android. Fork GPLv3 di
 
 Fase 0 completata: fork, rebrand, dipendenze vendorizzate, CI, build debug e
 release verdi, installazione e avvio sul tablet. `pack_core` ha modelli,
-validazione e probe WebP con 24 test. Prossimo passo: codec `.wastickers`/zip e
-integrazione import/export. Il piano completo è in
+validazione, probe WebP e codec `.wastickers`/ZIP con 32 test. Import/export
+integrati e verificati sul tablet con i pack reali, inclusa la generazione
+automatica del tray quando manca. Prossimo passo: rifinitura UI/editor e test
+del provider con WhatsApp. Il piano completo è in
 [`docs/PIANO.md`](docs/PIANO.md); i bug noti e le regressioni sono in
 [`BUGFIXES.md`](BUGFIXES.md).
 

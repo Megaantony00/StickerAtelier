@@ -28,6 +28,10 @@ dependencies:
   flutter_launcher_icons: ^0.14.3
   url_launcher: ^6.3.1
 
+  pack_core:
+    path: packages/pack_core
+  image: ^4.5.4
+
   # Custom packages vendorizzati in third_party/
   matrix_gesture_detector:
     path: third_party/matrix_gesture_detector

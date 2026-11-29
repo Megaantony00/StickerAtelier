@@ -26,6 +26,10 @@ class PackArchiveException implements Exception {
   String toString() => 'PackArchiveException: $message';
 }
 
+TrayInfo probeTrayIcon(String fileName, Uint8List bytes) {
+  return PackArchiveCodec._trayInfo(fileName, bytes);
+}
+
 class PackArchiveCodec {
   const PackArchiveCodec();
 

@@ -8,7 +8,9 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-001 — Pack animato `.wastickers` importato come statico
 
-- Stato: **osservato**
+- Stato: **verificato**
+- Test: `ADV-1.zip` importato sul tablet → 29 sticker animati, pack
+  `animated=true`; export e validazione OK.
 - Sintomo: `ADV-1.zip` contiene 29 WebP animati 512×512; l'import upstream imposta
   `animated=false` perché il formato `.wastickers` non dichiara il tipo.
 - Causa: `lib/src/data/load_store.dart`, branch `case "wastickers"` con `false`
@@ -22,7 +24,9 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-002 — Export con titoli uguali sovrascrive lo zip
 
-- Stato: **osservato**
+- Stato: **verificato**
+- Test: esportati due pack `ADV` come `ADV_adv_0781a6b8cd60.zip` e
+  `ADV_pack_1776967835948.zip`, entrambi validi.
 - Sintomo: due pack chiamati `ADV` esportati con lo stesso nome file nella cache;
   il secondo può sovrascrivere il primo.
 - Causa: `exportPack` usa `${pack.title}.zip` in `lib/src/data/load_store.dart`.
@@ -152,7 +156,9 @@ questo file e controllare le voci `da verificare`.
 
 ### BUG-014 — Pack esportato senza tray icon
 
-- Stato: **osservato**
+- Stato: **verificato**
+- Test: `ADV-2.zip` importato senza tray → tray 96×96 generato (17.803 byte);
+  export e validazione OK.
 - Sintomo: `ADV-2.zip` (export dell'app) non contiene il tray; la validazione
   restituisce `pack.trayMissing`.
 - Causa: `exportPack` copia il tray solo se `pack.trayIcon != null`; un pack
@@ -162,6 +168,16 @@ questo file e controllare le voci `da verificare`.
 - File: `lib/src/data/load_store.dart`, `packages/pack_core`.
 - Regressione: importare `ADV-2` e verificare tray generato oppure errore
   azionabile.
+
+### Verifica integrazione tablet — 2026-11-29
+
+- Import da file picker sul tablet: `Sborrify.zip` (3 statici),
+  `ADV-1.zip` (29 animati), `ADV-2.zip` (12 statici).
+- `ADV-2` non aveva tray: generato automaticamente 96×96 (17.803 byte).
+- Export dei tre pack: file univoci, riaperti con `pack_core`, validazione OK
+  (`Sborrify` 3 statici, `ADV-1` 29 animati, `ADV-2` 12 statici).
+- Verifica eseguita con build debug tramite `run-as` per prelevare gli zip
+  generati; i dati restano nell'app.
 
 ### Verifica build — 2026-11-29
 
