@@ -301,6 +301,10 @@ questo file e controllare le voci `da verificare`.
   vengono rimossi: resta solo l'aggiornamento richiesto.
 - Test: 3 casi in `test/update_service_test.dart` (riuso, sostituzione della
   cache vecchia, cache corrotta).
+- Verificato sul tablet con 0.2.1 release e un manifest locale 0.2.2: primo
+  download con una sola GET dell'APK; annullata l'installazione; al secondo tap
+  il prompt compare subito e il log del server resta a una sola GET. Cache
+  riusata senza riscaricare.
 
 ### Verifica UI, import e updater — 2026-11-29
 
