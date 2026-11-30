@@ -248,13 +248,14 @@ questo file e controllare le voci `da verificare`.
 ### Verifica automatica - 2026-11-29
 
 - `flutter analyze --no-fatal-infos`: 0 errori, 11 info preesistenti.
-- `flutter test`: 26 test verdi (parità ARB EN/IT, locale IT generata, import
+- `flutter test`: 29 test verdi (parità ARB EN/IT, locale IT generata, import
   statici, separazione statici/animati, split oltre 30 sticker, archivio
   `.enc`, suffisso localizzato degli archivi animati, file invalidi, dimensioni
   errate, blocco editing animati con preview sola lettura, confronto versioni,
-  parsing manifest GitHub/custom/singola release, download, checksum errato,
-  verifica SHA-256 con server HTTP locale, classificazione errori WhatsApp,
-  locale di sistema, lista release vuota e serializzazione sfondo testo).
+  parsing manifest GitHub/custom/singola release, download, riuso della cache,
+  sostituzione della cache vecchia, cache corrotta, checksum errato, verifica
+  SHA-256 con server HTTP locale, classificazione errori WhatsApp, locale di
+  sistema, lista release vuota e serializzazione sfondo testo).
 - `packages/pack_core`: 37 test verdi (inclusi 5 test geometrici sul fit
   512×512 senza distorsione).
 - `flutter build apk --release --split-per-abi`: ok; armeabi-v7a 20.6 MB,
@@ -283,9 +284,23 @@ questo file e controllare le voci `da verificare`.
   `dev.stickeratelier.app.fileprovider`.
 - Test: parsing GitHub/custom, confronto versioni, selezione ABI, download e
   checksum con server HTTP locale.
-- Non ancora testato su dispositivo il flusso completo di download e
-  installazione con un APK reale.
+- Verificato sul telefono il flusso completo 0.1.0 (APK di test con la stessa
+  firma release) → 0.2.0: download, SHA-256, prompt Google Play Protect e
+  installazione riuscita (versionCode 4002, versionName 0.2.0).
 - Esempio manifest: `docs/update-manifest.example.json`.
+
+### Cache aggiornamenti — 2026-11-30
+
+- L'APK dell'aggiornamento viene salvato come
+  `updates/update_<versione>_<asset>.apk`; se il file esiste ed è integro
+  (dimensione e SHA-256) non viene riscaricato, anche chiudendo il dialog o
+  rimandando l'installazione.
+- Il download scrive su `.part` e rinomina solo dopo la verifica; una cache
+  corrotta viene eliminata e riscaricata.
+- Quando si scarica una versione nuova, gli altri APK nella cartella `updates`
+  vengono rimossi: resta solo l'aggiornamento richiesto.
+- Test: 3 casi in `test/update_service_test.dart` (riuso, sostituzione della
+  cache vecchia, cache corrotta).
 
 ### Verifica UI, import e updater — 2026-11-29
 

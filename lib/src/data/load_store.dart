@@ -13,10 +13,12 @@ import 'package:stickers/src/data/sticker.dart';
 import 'package:stickers/src/data/sticker_pack.dart';
 import 'package:stickers/src/globals.dart';
 
-void savePacks(List<StickerPack> packs) async {
-  File output = File("$packsDir/packs.json");
+void savePacks(List<StickerPack> packs) {
+  final output = File("$packsDir/packs.json");
   output.parent.createSync(recursive: true);
-  output.writeAsString(jsonEncode(packs.map((pack) => pack.toJson()).toList()));
+  output.writeAsStringSync(
+    jsonEncode(packs.map((pack) => pack.toJson()).toList()),
+  );
 }
 
 Future<void> exportPack(StickerPack pack) async {

@@ -9,7 +9,7 @@ invio e consegna. Aggiunti import multi-selezione dalla cartella WhatsApp,
 normalizzazione automatica degli statici (512×512, ≤100 KB, tray 96×96) e
 blocco dell'editing dei pack animati; auto-updater interno implementato con
 manifest configurabile, changelog cumulativo, verifica SHA-256 e conferma
-dell'utente; 23 test app. Prossimo passo: rifinitura UI/branding e test
+dell'utente; 29 test app. Prossimo passo: rifinitura UI/branding e test
 end-to-end dell'updater.
 
 ## 0. Decisioni bloccate

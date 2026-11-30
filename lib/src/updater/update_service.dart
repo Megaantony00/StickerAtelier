@@ -75,15 +75,14 @@ class UpdateService {
     final text = await _fetchText(checksumAsset.url);
     final checksum = _findChecksum(text, asset.name);
     if (checksum == null) {
-      throw UpdateException(
-        'No SHA-256 checksum found for ${asset.name}.',
-      );
+      throw UpdateException('No SHA-256 checksum found for ${asset.name}.');
     }
     return asset.withSha256(checksum);
   }
 
   Future<File> download(
     UpdateAsset asset, {
+    String? version,
     void Function(int received, int? total)? onProgress,
     Directory? targetDirectory,
   }) async {
@@ -97,18 +96,35 @@ class UpdateService {
         );
     await directory.create(recursive: true);
     final file = File(
-      '${directory.path}${Platform.pathSeparator}update.apk',
+      '${directory.path}${Platform.pathSeparator}${_cacheFileName(asset, version)}',
     );
+
+    // Keep only one cached update: the one requested now.
+    await _removeOtherCachedUpdates(directory, keep: file);
+
+    // A completed download survives closing the dialog or postponing install.
+    if (await _isValidCachedUpdate(file, asset, expected)) {
+      final size = await file.length();
+      onProgress?.call(size, asset.size ?? size);
+      return file;
+    }
     if (await file.exists()) {
       await file.delete();
+    }
+
+    final partial = File('${file.path}.part');
+    if (await partial.exists()) {
+      await partial.delete();
     }
 
     final client = _client ?? HttpClient();
     client.connectionTimeout = const Duration(seconds: 20);
     try {
       final request = await client.getUrl(Uri.parse(asset.url));
-      request.headers
-          .set(HttpHeaders.userAgentHeader, 'StickerAtelier-Updater');
+      request.headers.set(
+        HttpHeaders.userAgentHeader,
+        'StickerAtelier-Updater',
+      );
       request.headers.set(HttpHeaders.acceptHeader, 'application/octet-stream');
       final response = await request.close();
       if (response.statusCode != HttpStatus.ok) {
@@ -118,7 +134,7 @@ class UpdateService {
       }
       final total =
           response.contentLength > 0 ? response.contentLength : asset.size;
-      final sink = file.openWrite();
+      final sink = partial.openWrite();
       var received = 0;
       try {
         await for (final chunk in response) {
@@ -130,20 +146,19 @@ class UpdateService {
         await sink.close();
       }
 
-      final actualSize = await file.length();
+      final actualSize = await partial.length();
       if (asset.size != null && actualSize != asset.size) {
-        await file.delete();
+        await partial.delete();
         throw UpdateException(
           'Downloaded file has the wrong size ($actualSize bytes).',
         );
       }
-      final digest = sha256.convert(await file.readAsBytes()).toString();
+      final digest = sha256.convert(await partial.readAsBytes()).toString();
       if (digest != expected.toLowerCase()) {
-        await file.delete();
-        throw UpdateException(
-          'Downloaded file failed SHA-256 verification.',
-        );
+        await partial.delete();
+        throw UpdateException('Downloaded file failed SHA-256 verification.');
       }
+      await partial.rename(file.path);
       return file;
     } finally {
       if (identical(client, _client)) {
@@ -151,6 +166,43 @@ class UpdateService {
       } else {
         client.close(force: true);
       }
+    }
+  }
+
+  static String _cacheFileName(UpdateAsset asset, String? version) {
+    final raw = 'update_${version ?? 'latest'}_${asset.name}';
+    final safe = raw.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+    return safe.toLowerCase().endsWith('.apk') ? safe : '$safe.apk';
+  }
+
+  static Future<bool> _isValidCachedUpdate(
+    File file,
+    UpdateAsset asset,
+    String expected,
+  ) async {
+    if (!await file.exists()) return false;
+    if (asset.size != null && await file.length() != asset.size) return false;
+    final digest = sha256.convert(await file.readAsBytes()).toString();
+    return digest == expected.toLowerCase();
+  }
+
+  static Future<void> _removeOtherCachedUpdates(
+    Directory directory, {
+    required File keep,
+  }) async {
+    try {
+      await for (final entity in directory.list()) {
+        if (entity is! File || entity.path == keep.path) continue;
+        final name = entity.path.toLowerCase();
+        if (!name.endsWith('.apk') && !name.endsWith('.part')) continue;
+        try {
+          await entity.delete();
+        } on FileSystemException {
+          // A previous installer may still hold the file.
+        }
+      }
+    } on FileSystemException {
+      // Best-effort cleanup.
     }
   }
 
@@ -172,8 +224,10 @@ class UpdateService {
     client.connectionTimeout = const Duration(seconds: 20);
     try {
       final request = await client.getUrl(Uri.parse(url));
-      request.headers
-          .set(HttpHeaders.userAgentHeader, 'StickerAtelier-Updater');
+      request.headers.set(
+        HttpHeaders.userAgentHeader,
+        'StickerAtelier-Updater',
+      );
       request.headers.set(
         HttpHeaders.acceptHeader,
         'application/vnd.github+json, application/json, text/plain',

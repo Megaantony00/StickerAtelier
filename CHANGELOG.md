@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-11-30
+
+- Updater: reuse a completed download instead of fetching it again, and replace
+  the cached APK when a newer update is downloaded.
+
 ## 0.2.0 — 2026-11-29
 
 - Added the internal updater with configurable GitHub Releases/JSON manifest,

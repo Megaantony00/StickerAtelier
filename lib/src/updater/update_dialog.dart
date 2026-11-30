@@ -26,14 +26,7 @@ class UpdateDialog extends StatefulWidget {
   State<UpdateDialog> createState() => _UpdateDialogState();
 }
 
-enum _UpdatePhase {
-  checking,
-  upToDate,
-  available,
-  downloading,
-  ready,
-  error,
-}
+enum _UpdatePhase { checking, upToDate, available, downloading, ready, error }
 
 class _UpdateDialogState extends State<UpdateDialog> {
   final UpdateService _service = UpdateService();
@@ -119,6 +112,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
       final asset = await _service.resolveChecksum(update);
       final file = await _service.download(
         asset,
+        version: update.latest.version,
         onProgress: (received, total) {
           if (!mounted) return;
           setState(() {
@@ -227,10 +221,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
         child: SingleChildScrollView(child: _buildContent()),
       ),
       actions: [
-        TextButton(
-          onPressed: _editSource,
-          child: Text(_l10n.updateSource),
-        ),
+        TextButton(onPressed: _editSource, child: Text(_l10n.updateSource)),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(_l10n.close),
@@ -256,15 +247,14 @@ class _UpdateDialogState extends State<UpdateDialog> {
           children: [
             const Icon(Icons.error_outline, size: 48, color: Colors.red),
             const SizedBox(height: 12),
-            Text(_l10n.updateError,
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              _l10n.updateError,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             SelectableText(_error ?? ''),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _check,
-              child: Text(_l10n.retry),
-            ),
+            FilledButton(onPressed: _check, child: Text(_l10n.retry)),
           ],
         );
       case _UpdatePhase.available:
@@ -337,10 +327,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
             ),
           ),
         const SizedBox(height: 16),
-        Text(
-          _l10n.releaseNotes,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
+        Text(_l10n.releaseNotes, style: Theme.of(context).textTheme.titleSmall),
         Container(
           constraints: const BoxConstraints(maxHeight: 220),
           margin: const EdgeInsets.only(top: 8),
@@ -349,9 +336,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: SingleChildScrollView(
-            child: SelectableText(update.changelog),
-          ),
+          child: SingleChildScrollView(child: SelectableText(update.changelog)),
         ),
         if (downloading || ready) ...[
           const SizedBox(height: 16),
@@ -395,9 +380,8 @@ Future<void> showUpdateSourceDialog(
 }) async {
   final result = await showDialog<String>(
     context: context,
-    builder: (_) => _UpdateSourceDialog(
-      initialUrl: controller.updateManifestUrl,
-    ),
+    builder: (_) =>
+        _UpdateSourceDialog(initialUrl: controller.updateManifestUrl),
   );
   if (result != null && result.isNotEmpty) {
     await controller.updateUpdateManifestUrl(result);
@@ -415,8 +399,9 @@ class _UpdateSourceDialog extends StatefulWidget {
 
 class _UpdateSourceDialogState extends State<_UpdateSourceDialog> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initialUrl);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialUrl,
+  );
 
   @override
   void dispose() {
